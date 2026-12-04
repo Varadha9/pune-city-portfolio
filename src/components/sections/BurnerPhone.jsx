@@ -1,13 +1,16 @@
 import React, { useState } from 'react';
 import { X, Send, Mail } from 'lucide-react';
+import usePuneClock from '../../hooks/usePuneClock';
 import OverlayDialog from '../OverlayDialog';
 import { GithubIcon as Github, LinkedinIcon as Linkedin } from '../icons/BrandIcons';
 import { PROTAGONIST_PROFILE } from '../../data/skills';
 import { audioManager } from '../../utils/audio';
 
-export default function BurnerPhone({ isOpen, onClose }) {
+export default function BurnerPhone({ isOpen, onClose, isProjects = false }) {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [draftRequested, setDraftRequested] = useState(false);
+
+  const { puneTime } = usePuneClock(isOpen);
 
   if (!isOpen) return null;
 
@@ -29,7 +32,7 @@ export default function BurnerPhone({ isOpen, onClose }) {
       <div className="relative w-full max-w-sm rounded-[40px] border-4 border-zinc-700 bg-[#0c0816] p-4 shadow-2xl shadow-gta-pink/20 overflow-hidden flex flex-col justify-between h-[640px] max-h-full">
         {/* Dynamic Island / Notch */}
         <div className="relative z-20 flex items-center justify-between px-4 pt-1 pb-3 text-[10px] font-mono text-zinc-400">
-          <span>9:41 PM</span>
+          <span>{puneTime}</span>
           <div className="w-20 h-4 rounded-full bg-black flex items-center justify-center space-x-1">
             <span className="w-1.5 h-1.5 rounded-full bg-zinc-800" />
             <span className="w-1.5 h-1.5 rounded-full bg-blue-900" />
@@ -107,6 +110,8 @@ export default function BurnerPhone({ isOpen, onClose }) {
                 <span className="text-[9px] font-mono text-zinc-300">Email</span>
               </a>
             </div>
+
+            <a className="btn btn-glass btn-sm w-full mb-4" href={isProjects ? '../varad-mandhare-resume.pdf' : './varad-mandhare-resume.pdf'} download>Download résumé (PDF)</a>
 
             {/* Direct Dispatch Message Form */}
             <form onSubmit={handleSubmit} className="space-y-2.5">

@@ -64,7 +64,7 @@ export default function CheatCodeConsole({ isOpen, onClose, onToggleTurbo, isTur
     const handleKeyDown = event => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || !/^[a-z]$/i.test(event.key)) return;
       if (event.target.closest?.('input, textarea, select, [contenteditable]')) return;
-      buffer = (buffer + event.key.toUpperCase()).slice(-8);
+      buffer = (buffer + event.key.toUpperCase()).slice(-9);
       const code = CODES.find(candidate => buffer.endsWith(candidate));
       if (code && execute(code)) buffer = '';
     };

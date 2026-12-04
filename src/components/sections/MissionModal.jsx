@@ -1,11 +1,30 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import OverlayDialog from '../OverlayDialog';
 import ElevareCaseStudy from './ElevareCaseStudy';
 import { X, ExternalLink } from 'lucide-react';
 import { GithubIcon as Github } from '../icons/BrandIcons';
+import { fetchGitHub, formatGitHubDate, githubDate } from '../../hooks/useGitHubProjects';
 import { audioManager } from '../../utils/audio';
 
 export default function MissionModal({ mission, onClose }) {
+  const [commit, setCommit] = useState(null);
+  const repoUrl = mission?.githubUrl;
+
+  useEffect(() => {
+    if (!repoUrl) return;
+    let active = true;
+    const path = new URL(repoUrl).pathname;
+    fetchGitHub('/repos' + path + '/commits?per_page=1')
+      .then(response => response.json())
+      .then(commits => {
+        if (!active) return;
+        const date = githubDate(commits?.[0]?.commit?.committer?.date);
+        setCommit({ repoUrl, date });
+      })
+      .catch(() => { if (active) setCommit({ repoUrl }); });
+    return () => { active = false; };
+  }, [repoUrl]);
+
   useEffect(() => {
     if (!mission) return;
     if (!mission.reward) {
@@ -67,8 +86,11 @@ export default function MissionModal({ mission, onClose }) {
         </div>
 
         <div className="mission-details-shot">
+          {commit?.repoUrl === repoUrl && (commit.date
+            ? <p className="mb-4 text-sm">Latest default-branch commit <time dateTime={commit.date}>{formatGitHubDate(commit.date)}</time></p>
+            : <p className="mb-4 text-sm">Latest commit unavailable</p>)}
           {/* Stats row */}
-          {mission.reward && <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:10, marginBottom:24 }}>
+          {mission.reward && <div className="mission-stats">
             {[
               { label:'Code',        value: mission.code },
               { label:'Client',      value: mission.client },
@@ -77,7 +99,7 @@ export default function MissionModal({ mission, onClose }) {
             ].map(s => (
               <div key={s.label} style={{ padding:'10px 12px', borderRadius:10, background:'rgba(255,255,255,.04)', border:'1px solid var(--edge)', textAlign:'center' }}>
                 <p style={{ fontFamily:'var(--f-mono)', fontSize:'.6rem', textTransform:'uppercase', color:'var(--mute)', margin:'0 0 4px' }}>{s.label}</p>
-                <p style={{ fontFamily:'var(--f-mono)', fontSize:'.82rem', fontWeight:700, margin:0, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{s.value}</p>
+                <p style={{ fontFamily:'var(--f-mono)', fontSize:'.82rem', fontWeight:700, margin:0, overflowWrap:'anywhere' }}>{s.value}</p>
               </div>
             ))}
           </div>}

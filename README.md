@@ -17,6 +17,11 @@ npm run dev
 
 Open `http://localhost:5173/` for the portfolio or `http://localhost:5173/projects/` for the project archive. Run `npm run build` to generate both pages in `dist/` and `npm run preview` to preview that build locally. Run `npm run lint` to check the source.
 
+Serve the full `dist/` directory over HTTP when deploying, including its `assets/` and `projects/` directories.
+
+Set `PORTFOLIO_SITE_URL` to the deployed HTTP(S) origin in the production build environment. Vite uses it to generate absolute social preview and canonical URLs, the sitemap, and the sitemap reference in `robots.txt`.
+
+
 ---
 
 ## 🎮 Key Features & GTA VI Mechanics
@@ -52,7 +57,7 @@ Open `http://localhost:5173/` for the portfolio or `http://localhost:5173/projec
 - **BookSphere** applies data structures and algorithms to online shopping and delivery routing. Its project dossier links to the live Vercel demo.
 - **Stockify**, **Selenium CI/CD Automation Framework**, and **Travel Agency Management System** round out the résumé projects.
 - Additional projects cover distributed systems, cybersecurity, edge AI, and multi-tenant infrastructure.
-- Mission Dossiers brings the featured work and public GitHub projects into one collection on the **All Projects** page. Browse it by category or language, search by name or technology, and open source code and available demos. The repository snapshot lives in `src/data/githubProjects.json`.
+- Mission Dossiers brings the featured work and public GitHub projects into one collection on the **All Projects** page. Browse it by category or language, search by name or technology, and open source code and available demos. GitHub supplies star counts and push dates, plus the latest default-branch commit date when a dossier opens. The fallback catalog in `src/data/githubProjects.json` keeps the archive browsable when GitHub is unavailable.
 
 - **RideX**: High-throughput distributed microservices cab booking platform (Java 25, Spring Boot 3.5, Kafka, Redis GEO).
 - **CyberScope AI**: Real-time WiFi network security monitor & penetration suite (Kali Linux, WebSockets, 20+ Security Tools).
@@ -62,7 +67,7 @@ Open `http://localhost:5173/` for the portfolio or `http://localhost:5173/projec
 
 ### 6. 📱 iFruit / Burner Phone Contact Terminal
 - Realistic smartphone modal with dynamic notch, 5G status, battery, and quick-launch apps.
-- Direct contact links for GitHub, LinkedIn, and email.
+- Direct contact links for GitHub, LinkedIn, and email, plus a downloadable résumé.
 - Contact form that opens a prefilled draft in the visitor’s email app.
 
 ### 7. 🕵️ Secret Cheat Code Console

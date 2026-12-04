@@ -1,3 +1,4 @@
+import useGitHubProjects, { formatGitHubDate } from '../../hooks/useGitHubProjects';
 import portrait from '../../assets/varad-portrait.webp';
 import React, { useRef } from 'react';
 import { PROTAGONIST_PROFILE } from '../../data/skills';
@@ -20,6 +21,9 @@ export default function CharacterBio() {
   const onTiltLeave = () => {
     if (cardRef.current) cardRef.current.style.transform = '';
   };
+
+  const { repositories } = useGitHubProjects();
+  const latest = repositories.find(repo => !repo.fork && !repo.archived && repo.pushed);
 
   return (
     <section className="sec" id="bio">
@@ -98,6 +102,18 @@ export default function CharacterBio() {
                 Intelligence <em style={{ fontStyle:'normal', fontFamily:'var(--f-script)', textTransform:'none', color:'var(--sea)', fontSize:'1.1em' }}>Briefing</em>
               </h3>
               <p style={{ fontSize:'.95rem', color:'#e6dfeb', lineHeight:1.7, marginBottom:24 }}>{p.bio}</p>
+
+              <div style={{ marginBottom:24 }}>
+                <h4 className="font-semibold mb-2">Current work</h4>
+                <p className="text-sm text-zinc-300">Exploring how to deploy and monitor machine learning services through hands-on MLOps projects.</p>
+                {latest && (
+                  <p className="text-sm text-zinc-300 mt-2">
+                    Latest GitHub push <a className="underline" href={latest.url}>{latest.name}</a>
+                    {' · '}<time dateTime={latest.pushed}>{formatGitHubDate(latest.pushed)}</time>
+                  </p>
+                )}
+                <a className="btn btn-glass btn-sm mt-3" href="./varad-mandhare-resume.pdf" download>Download résumé (PDF)</a>
+              </div>
 
               {/* Stats */}
               <div style={{ marginBottom:24 }}>

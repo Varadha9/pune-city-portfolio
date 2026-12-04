@@ -120,7 +120,7 @@ export default function App() {
       {/* Mobile tab bar */}
       <nav className="tabbar" aria-label="Quick sections">
         {[
-          { href:`${import.meta.env.BASE_URL}projects/`, label:'Projects', icon:<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="3"/></svg> },
+          { href:'./projects/', label:'Projects', icon:<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="3"/></svg> },
           { href:'#weapons',  label:'Arsenal', icon:<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="currentColor"/></svg> },
           { href:'#bio',      label:'Dossier', icon:<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg> },
           { href:'#feed',     label:'Wire',    icon:<svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/></svg> },

@@ -1,42 +1,55 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import { GithubIcon } from '../icons/BrandIcons';
-import repositories from '../../data/githubProjects.json';
+import catalog from '../../data/githubProjects.json?raw';
+import useGitHubProjects, { formatGitHubDate } from '../../hooks/useGitHubProjects';
 import { PROJECTS_DATA } from '../../data/projects';
 import { audioManager } from '../../utils/audio';
 
-const dossiersByUrl = new Map(PROJECTS_DATA.map((project, rank) => [project.githubUrl, { ...project, rank }]));
-const dossiers = repositories.map(repo => {
-  const project = dossiersByUrl.get(repo.url);
-  return {
-    id: repo.name,
-    title: repo.name,
-    category: 'Other repositories',
-    color: '#2ee6d6',
-    rank: Infinity,
-    ...project,
-    summary: project?.summary ?? repo.description,
-    techStack: project?.techStack ?? (repo.language ? [repo.language] : []),
-    githubUrl: repo.url,
-    demoUrl: project?.demoUrl ?? repo.homepage,
-    demoLabel: project?.demoLabel ?? (repo.homepage ? 'Live demo' : undefined),
-    language: repo.language,
-    updated: repo.updated,
-    fork: repo.fork,
-    archived: repo.archived,
-    searchText: [repo.name, repo.description, repo.language, project?.title, project?.summary, ...(project?.techStack ?? [])].join(' ').toLowerCase(),
-  };
-});
-const categories = [...new Set(dossiers.map(project => project.category))].sort();
-const languages = [...new Set(dossiers.map(project => project.language).filter(Boolean))].sort();
-const dateFormat = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const dossiersByUrl = new Map(PROJECTS_DATA.map((project, rank) => [project.githubUrl.toLowerCase(), { ...project, rank }]));
+
+function getDossiers(repositories) {
+  const byUrl = new Map(repositories.map(repo => [repo.url.toLowerCase(), repo]));
+  for (const [url, project] of dossiersByUrl) {
+    if (!byUrl.has(url)) byUrl.set(url, { name: project.id, url: project.githubUrl });
+  }
+
+  return [...byUrl.entries()].map(([url, repo]) => {
+    const project = dossiersByUrl.get(url);
+    return {
+      id: repo.name,
+      title: repo.name,
+      category: 'Other repositories',
+      color: '#2ee6d6',
+      rank: Infinity,
+      ...project,
+      summary: project?.summary ?? repo.description,
+      techStack: project?.techStack ?? (repo.language ? [repo.language] : []),
+      githubUrl: repo.url,
+      demoUrl: project?.demoUrl ?? repo.homepage,
+      demoLabel: project?.demoUrl ? project.demoLabel : (repo.homepage ? 'Live demo' : undefined),
+      language: repo.language,
+      pushed: repo.pushed,
+      stars: repo.stars,
+      fork: repo.fork,
+      archived: repo.archived,
+      searchText: [repo.name, repo.description, repo.language, project?.title, project?.summary, ...(project?.techStack ?? [])].join(' ').toLowerCase(),
+    };
+  });
+}
+
+const byPush = (a, b) => (b.pushed ?? '').localeCompare(a.pushed ?? '');
 const comparators = {
-  featured: (a, b) => a.rank - b.rank || b.updated.localeCompare(a.updated),
-  recent: (a, b) => b.updated.localeCompare(a.updated),
+  featured: (a, b) => a.rank - b.rank || byPush(a, b),
+  recent: byPush,
   alphabetical: (a, b) => a.title.localeCompare(b.title),
 };
 
 export default function MissionsGrid({ onSelectMission }) {
+  const { status, repositories } = useGitHubProjects();
+  const dossiers = useMemo(() => getDossiers(status === 'live' ? repositories : JSON.parse(catalog)), [status, repositories]);
+  const categories = [...new Set(dossiers.map(project => project.category))].sort();
+  const languages = [...new Set(dossiers.map(project => project.language).filter(Boolean))].sort();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
   const [language, setLanguage] = useState('');
@@ -84,12 +97,14 @@ export default function MissionsGrid({ onSelectMission }) {
             <span>Sort by</span>
             <select value={sort} onChange={event => setSort(event.target.value)}>
               <option value="featured">Featured first</option>
-              <option value="recent">Recently updated</option>
+              <option value="recent" disabled={status !== 'live'}>Recent pushes</option>
               <option value="alphabetical">Name A–Z</option>
             </select>
           </label>
         </div>
-        <p className="archive-results" role="status">{results.length} of {dossiers.length} projects</p>
+        <p className="archive-results" role="status">{results.length} of {dossiers.length} projects
+          {status === 'loading' && ' · Loading GitHub activity…'}
+          {status === 'unavailable' && ' · GitHub activity unavailable'}</p>
 
         {results.length ? (
           <div className="archive-grid">
@@ -103,7 +118,8 @@ export default function MissionsGrid({ onSelectMission }) {
                       <span>{project.badge ?? project.language ?? 'GitHub project'}</span>
                       {project.fork && <span>Fork</span>}
                       {project.archived && <span>Archived</span>}
-                      <time dateTime={project.updated}>{dateFormat.format(new Date(project.updated))}</time>
+                      {typeof project.stars === 'number' && <span>★ {project.stars.toLocaleString()} stars</span>}
+                      {project.pushed && <time dateTime={project.pushed}>Pushed {formatGitHubDate(project.pushed)}</time>}
                     </div>
                     <h2 className="dossier-card-title">{project.title}</h2>
                     {project.subtitle && <p className="dossier-card-subtitle">{project.subtitle}</p>}

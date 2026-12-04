@@ -4,10 +4,9 @@ import WantedLevel from './WantedLevel';
 import RadioPlayer from './RadioPlayer';
 import { audioManager } from '../../utils/audio';
 
-const portfolioPath = import.meta.env.BASE_URL;
-const projectsPath = `${portfolioPath}projects/`;
-
 export default function TopNav({ onOpenPhone, onOpenConsole, onShare, wantedRequest, cinematicAudio, onToggleCinematicAudio, isProjects = false }) {
+  const portfolioPath = isProjects ? '../' : './';
+  const projectsPath = isProjects ? './' : './projects/';
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
@@ -53,7 +52,7 @@ export default function TopNav({ onOpenPhone, onOpenConsole, onShare, wantedRequ
   const navLinks = [
     { id: 'weapons',  label: 'Arsenal' },
     { id: 'bio',      label: 'Dossier' },
-    { id: 'feed',     label: 'Live Wire' },
+    { id: 'feed',     label: 'City Wire' },
   ];
 
   return (

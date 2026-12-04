@@ -1,22 +1,9 @@
-import { useEffect, useState } from 'react';
+import usePuneClock from '../../hooks/usePuneClock';
 import neonBoulevard from '../../assets/neon-boulevard.webp';
 import { audioManager } from '../../utils/audio';
 
 export default function HeroSection({ onOpenPhone, isTurbo }) {
-  const [puneTime, setPuneTime] = useState('--:--');
-  const [puneIcon, setPuneIcon] = useState('☾');
-
-  useEffect(() => {
-    const tick = () => {
-      const now = new Date();
-      setPuneTime(now.toLocaleTimeString('en-US', { timeZone:'Asia/Kolkata', hour:'numeric', minute:'2-digit' }));
-      const h = +now.toLocaleString('en-US', { timeZone:'Asia/Kolkata', hour:'numeric', hour12:false }) % 24;
-      setPuneIcon(h >= 6 && h < 18 ? '☀' : '☾');
-    };
-    tick();
-    const t = setInterval(tick, 30000);
-    return () => clearInterval(t);
-  }, []);
+  const { puneTime, puneIcon } = usePuneClock();
 
   const stats = [
     { label: 'Backend', value: 'Java & Node.js' },
@@ -74,7 +61,7 @@ export default function HeroSection({ onOpenPhone, isTurbo }) {
           <div className="hero-actions">
             <a
               className="btn btn-hot"
-              href={`${import.meta.env.BASE_URL}projects/`}
+              href="./projects/"
               onClick={() => audioManager.playTransition()}
             >
               <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
