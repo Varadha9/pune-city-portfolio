@@ -1,0 +1,141 @@
+export const PROJECTS_DATA = [
+  {
+    id: "ridex",
+    code: "HEIST-01",
+    title: "RIDEX: DISTRIBUTED TRANSIT PLATFORM",
+    subtitle: "High-Throughput Event-Driven Cab Booking Microservices",
+    client: "Pune City Transit Syndicate",
+    threatLevel: "5-STAR",
+    difficulty: 5,
+    reward: "$2,500,000 EXP",
+    badge: "FLAGSHIP MISSION",
+    category: "Distributed Backend & Systems",
+    summary: "A production-grade, highly scalable event-driven microservices platform inspired by Uber & Lyft. Built with 9 microservices, an API Gateway, Redis GEO geospatial indexing, automated driver dispatch algorithms, and dynamic surge pricing.",
+    highlights: [
+      "Engineered 9 decoupled microservices using Spring Boot 3.5 & Java 25",
+      "Real-time event choreography across Apache Kafka topics and RabbitMQ",
+      "Sub-millisecond geospatial driver matching using Redis GEO spatial indexing",
+      "Dynamic surge pricing engine reacting to demand-supply ratios in real-time",
+      "Automated multi-channel notifications and multi-stage payment settlement"
+    ],
+    techStack: ["Java 25", "Spring Boot 3.5", "Apache Kafka", "Redis GEO", "RabbitMQ", "Docker", "PostgreSQL", "MySQL", "GitHub Actions"],
+    githubUrl: "https://github.com/Varadha9/RideX",
+    demoUrl: "https://github.com/Varadha9/RideX#readme",
+    color: "#ff137d"
+  },
+  {
+    id: "cyberscope",
+    code: "HEIST-02",
+    title: "CYBERSCOPE AI: PUNE CITY NETWATCH",
+    subtitle: "Real-Time WiFi Security Monitor & Vulnerability Intelligence",
+    client: "Pune Cyber Defense Bureau",
+    threatLevel: "4-STAR",
+    difficulty: 4,
+    reward: "$1,850,000 EXP",
+    badge: "COVERT RECON",
+    category: "Cybersecurity & Automation",
+    summary: "Real-time WiFi network security monitor and penetration testing reconnaissance suite built on Kali Linux. Aggregates 20+ automated security engines, live WebSocket dashboards, and camera reconnaissance.",
+    highlights: [
+      "Automated vulnerability scanning pipeline combining Nmap, Nikto, and Metasploit engines",
+      "Live WebSocket telemetry streaming connected clients and rogue AP detection",
+      "Intelligent IP camera discovery and CVE vulnerability matching",
+      "Interactive command & control dashboard for zero-friction threat response"
+    ],
+    techStack: ["Python 3", "Kali Linux", "WebSockets", "Nmap", "Security APIs", "FastAPI", "React"],
+    githubUrl: "https://github.com/Varadha9/CyberScope-AI",
+    demoUrl: "https://github.com/Varadha9/CyberScope-AI#readme",
+    color: "#00e5ff"
+  },
+  {
+    id: "visioneo",
+    code: "HEIST-03",
+    title: "VISION EO: ORBITAL RECONNAISSANCE",
+    subtitle: "Multimodal Edge AI for ISRO Satellite Earth Observation",
+    client: "INNOVENT-27 Hackathon Winner",
+    threatLevel: "5-STAR",
+    difficulty: 5,
+    reward: "$3,000,000 EXP",
+    badge: "HACKATHON WINNER",
+    category: "Edge AI & Computer Vision",
+    summary: "Award-winning multimodal AI platform enabling natural language queries over ISRO satellite and earth observation imagery. Optimized for real-time edge deployment on NVIDIA Jetson hardware.",
+    highlights: [
+      "Fine-tuned multimodal transformer models on high-resolution ISRO satellite datasets",
+      "Natural language Q&A interface allowing analysts to query geographic changes instantly",
+      "Edge-optimized inference pipeline running on NVIDIA Jetson Nano / Orin with TensorRT & CUDA",
+      "Containerized Docker workflow for rapid on-device tactical deployments"
+    ],
+    techStack: ["PyTorch", "Transformers", "NVIDIA Jetson", "CUDA", "TensorRT", "Docker", "Python", "Computer Vision"],
+    githubUrl: "https://github.com/Varadha9/VisionEO",
+    demoUrl: "https://github.com/Varadha9/VisionEO#readme",
+    color: "#ff7a00"
+  },
+  {
+    id: "stockify",
+    code: "HEIST-04",
+    title: "STOCKIFY: THE SMUGGLER'S LEDGER",
+    subtitle: "Offline-First Mobile Retail Inventory & Telemetry App",
+    client: "Pune Commercial Syndicate",
+    threatLevel: "3-STAR",
+    difficulty: 3,
+    reward: "$950,000 EXP",
+    badge: "TACTICAL MOBILE",
+    category: "Mobile Engineering",
+    summary: "Modern, offline-first Android application designed for high-efficiency retail inventory tracking, rapid barcode camera scanning, low-stock alerts, and encrypted local persistence.",
+    highlights: [
+      "Offline-first architecture powered by Room DB with reactive LiveData / Flow observers",
+      "High-speed barcode and QR code decoding integration using ZXing scanner library",
+      "Cryptographically salted password authentication and secure session encryption",
+      "Automated stock auditing, threshold alerts, and PDF/CSV telemetry export"
+    ],
+    techStack: ["Kotlin", "Java", "Android SDK", "Room DB", "ZXing Barcode", "Jetpack Compose", "Material 3"],
+    githubUrl: "https://github.com/Varadha9/Stockify",
+    demoUrl: "https://github.com/Varadha9/Stockify#readme",
+    color: "#00ff88"
+  },
+  {
+    id: "multitenantsaas",
+    code: "HEIST-05",
+    title: "ENTERPRISE MULTI-TENANT SAAS",
+    subtitle: "Cloud-Scale Isolated Multi-Tenant Infrastructure",
+    client: "Pune Financial District",
+    threatLevel: "4-STAR",
+    difficulty: 4,
+    reward: "$1,600,000 EXP",
+    badge: "CLOUD ARCHITECTURE",
+    category: "Cloud & Systems",
+    summary: "Scalable multi-tenant cloud backend implementing database schema separation, dynamic tenant routing, role-based access control, and automated billing workflows.",
+    highlights: [
+      "Multi-tenant data isolation using schema-per-tenant pattern in PostgreSQL",
+      "Stateless JWT tenant resolution interceptors at the API gateway layer",
+      "Automated tenant onboarding pipelines with database migration triggers",
+      "High-concurrency connection pooling and resource rate-limiting"
+    ],
+    techStack: ["Java", "Spring Boot", "PostgreSQL", "Docker", "Flyway", "Redis", "JWT"],
+    githubUrl: "https://github.com/Varadha9",
+    demoUrl: "https://github.com/Varadha9",
+    color: "#6b11ff"
+  },
+  {
+    id: "automationselenium",
+    code: "HEIST-06",
+    title: "SELENIUM CI/CD QA PIPELINE",
+    subtitle: "Automated Regression & Continuous Delivery Suite",
+    client: "Pune City Quality Assurance",
+    threatLevel: "3-STAR",
+    difficulty: 3,
+    reward: "$800,000 EXP",
+    badge: "DEVOPS SUITE",
+    category: "DevOps & QA",
+    summary: "End-to-end continuous integration and cross-browser automated testing framework integrated with Jenkins and GitHub Actions for continuous quality validation.",
+    highlights: [
+      "Comprehensive Page Object Model (POM) test architecture using Selenium WebDriver",
+      "Headless test execution matrix across Chrome, Firefox, and Safari containers",
+      "Automated test report generation with artifact attachment on test regressions",
+      "Jenkins pipeline triggering automated smoke and regression test passes"
+    ],
+    techStack: ["Selenium WebDriver", "Jenkins", "Docker", "Java", "TestNG", "Maven", "GitHub Actions"],
+    githubUrl: "https://github.com/Varadha9/selenium-cicd-pipeline",
+    demoUrl: "https://github.com/Varadha9/selenium-cicd-pipeline#readme",
+    color: "#ffbe3b"
+  }
+];
