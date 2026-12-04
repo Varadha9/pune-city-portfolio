@@ -1,6 +1,6 @@
 # 🌴 Pune City Portfolio — Varad Mandhare
 
-A cinematic developer portfolio inspired by the presentation of Rockstar Games’ **Grand Theft Auto VI**. Explore Varad Mandhare’s backend, mobile, and edge AI projects through a scroll-driven Pune City opening, interactive mission dossiers, and an FM player.
+A cinematic developer portfolio inspired by the presentation of Rockstar Games’ **Grand Theft Auto VI**. Explore Varad Mandhare’s backend, DevOps, test automation, and mobile projects through a scroll-driven Pune City opening, interactive mission dossiers, and an FM player.
 
 ---
 
@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173/`. Run `npm run build` to generate the static site in `dist/` and `npm run preview` to preview that build locally. Run `npm run lint` to check the source.
+Open `http://localhost:5173/` for the portfolio or `http://localhost:5173/projects/` for the project archive. Run `npm run build` to generate both pages in `dist/` and `npm run preview` to preview that build locally. Run `npm run lint` to check the source.
 
 ---
 
@@ -23,8 +23,9 @@ Open `http://localhost:5173/`. Run `npm run build` to generate the static site i
 
 ### 1. 🎬 Cinematic opening
 
-- Press any key or tap the start button to enter at the top of the hero. **Explore Projects** jumps directly to Mission Dossiers.
+- Press any key or tap the start button to enter at the top of the home hero. **Explore Projects** opens Mission Dossiers on the separate project page.
 - In supported browsers, scrolling holds the illustrated Pune City scene in place while the artwork and title move independently. Section titles and cards reveal as they enter the viewport.
+- Navigation between the portfolio and Projects uses a short letterbox cut in browsers with cross-document view transitions. Mission details open in stages, the Arsenal snaps to the selected loadout, and the profile portrait has a scroll-driven scan.
 - Reduced-motion preferences disable the scroll-driven effects. The hero shows availability and Pune local time.
 - Type `TURBO` or `SPEED` to double the hero artwork’s zoom animation speed.
 
@@ -33,6 +34,7 @@ Open `http://localhost:5173/`. Run `npm run build` to generate the static site i
 - Clicking stars triggers dual-tone police sirens and flashing emergency beacon lighting.
 
 ### 3. 📻 Pune City FM
+- The clapperboard in the header enables optional **Cinematic Audio**, including synthesized city ambience, menu sounds, and transition cues. Its preference is stored locally and is independent of the FM controls.
 - Use the header radio menu to stream Akashvani Pune 101 FM or a third-party RED FM feed. The RED FM feed’s Pune programming is unverified.
 - Radio Mirchi 98.3 FM uses a third-party web feed identified as Delhi. Radio City 91.1 FM links to Radio City Studio for JioTV listening options.
 
@@ -44,13 +46,18 @@ Open `http://localhost:5173/`. Run `npm run build` to generate the static site i
   - **Tactical Gear**: Docker, Jenkins, Linux, GitHub Actions, Selenium Automation
   - **Special Tech & Cybernetics**: Python, PyTorch, NVIDIA Jetson Nano/Orin, CUDA, Computer Vision
 
-### 5. 💼 Heists & Missions (Portfolio Projects)
+### 5. 💼 Mission Dossiers (Portfolio Projects)
+
+- **ELEVARE** includes an interactive walkthrough of its React, Express, FastAPI, and MongoDB architecture.
+- **BookSphere** applies data structures and algorithms to online shopping and delivery routing. Its project dossier links to the live Vercel demo.
+- **Stockify**, **Selenium CI/CD Automation Framework**, and **Travel Agency Management System** round out the résumé projects.
+- Additional projects cover distributed systems, cybersecurity, edge AI, and multi-tenant infrastructure.
+- Mission Dossiers brings the featured work and public GitHub projects into one collection on the **All Projects** page. Browse it by category or language, search by name or technology, and open source code and available demos. The repository snapshot lives in `src/data/githubProjects.json`.
+
 - **RideX**: High-throughput distributed microservices cab booking platform (Java 25, Spring Boot 3.5, Kafka, Redis GEO).
 - **CyberScope AI**: Real-time WiFi network security monitor & penetration suite (Kali Linux, WebSockets, 20+ Security Tools).
 - **VisionEO**: Multimodal edge AI for ISRO satellite earth observation (INNOVENT-27 Hackathon Winner, PyTorch, Jetson).
-- **Stockify**: Offline-first mobile retail inventory & barcode scanner app (Android, Room DB, ZXing).
 - **Enterprise Multi-Tenant SaaS**: Cloud-scale isolated multi-tenant architecture.
-- **Selenium CI/CD QA Pipeline**: Automated regression and continuous delivery testing suite.
 - Select a project to open its animated debrief and hear the mission fanfare.
 
 ### 6. 📱 iFruit / Burner Phone Contact Terminal
@@ -82,5 +89,5 @@ Open `http://localhost:5173/`. Run `npm run build` to generate the static site i
 
 **Varad Mandhare**
 - **GitHub**: [@Varadha9](https://github.com/Varadha9)
-- **LinkedIn**: [Varad Mandhare](https://www.linkedin.com/in/varad-mandhare-851893291/)
+- **LinkedIn**: [Varad Mandhare](https://linkedin.com/in/varad-mandhare)
 - **Email**: varadmandhare924@gmail.com

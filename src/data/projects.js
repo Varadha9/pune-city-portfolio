@@ -1,4 +1,4 @@
-export const PROJECTS_DATA = [
+const additionalProjects = [
   {
     id: "ridex",
     code: "HEIST-01",
@@ -8,15 +8,15 @@ export const PROJECTS_DATA = [
     threatLevel: "5-STAR",
     difficulty: 5,
     reward: "$2,500,000 EXP",
-    badge: "FLAGSHIP MISSION",
+    badge: "DISTRIBUTED SYSTEMS",
     category: "Distributed Backend & Systems",
-    summary: "A production-grade, highly scalable event-driven microservices platform inspired by Uber & Lyft. Built with 9 microservices, an API Gateway, Redis GEO geospatial indexing, automated driver dispatch algorithms, and dynamic surge pricing.",
+    summary: "An event-driven cab booking platform with eight domain services, an API gateway, Redis GEO driver indexing, automated dispatch, and dynamic pricing.",
     highlights: [
-      "Engineered 9 decoupled microservices using Spring Boot 3.5 & Java 25",
+      "Built eight domain services and an API gateway with Spring Boot 3.5 and Java 25",
       "Real-time event choreography across Apache Kafka topics and RabbitMQ",
-      "Sub-millisecond geospatial driver matching using Redis GEO spatial indexing",
-      "Dynamic surge pricing engine reacting to demand-supply ratios in real-time",
-      "Automated multi-channel notifications and multi-stage payment settlement"
+      "Distance-ordered driver matching using Redis GEO",
+      "Fare estimates with distance rates and time-based surcharges",
+      "Simulated multi-channel notifications and UPI settlement"
     ],
     techStack: ["Java 25", "Spring Boot 3.5", "Apache Kafka", "Redis GEO", "RabbitMQ", "Docker", "PostgreSQL", "MySQL", "GitHub Actions"],
     githubUrl: "https://github.com/Varadha9/RideX",
@@ -70,29 +70,6 @@ export const PROJECTS_DATA = [
     color: "#ff7a00"
   },
   {
-    id: "stockify",
-    code: "HEIST-04",
-    title: "STOCKIFY: THE SMUGGLER'S LEDGER",
-    subtitle: "Offline-First Mobile Retail Inventory & Telemetry App",
-    client: "Pune Commercial Syndicate",
-    threatLevel: "3-STAR",
-    difficulty: 3,
-    reward: "$950,000 EXP",
-    badge: "TACTICAL MOBILE",
-    category: "Mobile Engineering",
-    summary: "Modern, offline-first Android application designed for high-efficiency retail inventory tracking, rapid barcode camera scanning, low-stock alerts, and encrypted local persistence.",
-    highlights: [
-      "Offline-first architecture powered by Room DB with reactive LiveData / Flow observers",
-      "High-speed barcode and QR code decoding integration using ZXing scanner library",
-      "Cryptographically salted password authentication and secure session encryption",
-      "Automated stock auditing, threshold alerts, and PDF/CSV telemetry export"
-    ],
-    techStack: ["Kotlin", "Java", "Android SDK", "Room DB", "ZXing Barcode", "Jetpack Compose", "Material 3"],
-    githubUrl: "https://github.com/Varadha9/Stockify",
-    demoUrl: "https://github.com/Varadha9/Stockify#readme",
-    color: "#00ff88"
-  },
-  {
     id: "multitenantsaas",
     code: "HEIST-05",
     title: "ENTERPRISE MULTI-TENANT SAAS",
@@ -111,31 +88,78 @@ export const PROJECTS_DATA = [
       "High-concurrency connection pooling and resource rate-limiting"
     ],
     techStack: ["Java", "Spring Boot", "PostgreSQL", "Docker", "Flyway", "Redis", "JWT"],
-    githubUrl: "https://github.com/Varadha9",
-    demoUrl: "https://github.com/Varadha9",
+    githubUrl: "https://github.com/Varadha9/multi-tenant-saas-platform",
+    demoUrl: "https://github.com/Varadha9/multi-tenant-saas-platform#readme",
     color: "#6b11ff"
+  },
+];
+
+const resumeProjects = [
+  {
+    id: "elevare",
+    title: "ELEVARE",
+    subtitle: "AI-driven career discovery platform",
+    category: "Full-stack Engineering",
+    summary: "Career discovery through AI conversations, sentiment analysis, and psychometric profiling. Repeated reflections build a profile for Ikigai-aligned recommendations.",
+    techStack: ["React", "Node.js", "Express", "FastAPI", "MongoDB", "JWT"],
+    githubUrl: "https://github.com/Varadha9/ELEVARE",
+    demoUrl: "https://github.com/Varadha9/ELEVARE/blob/main/docs/ARCHITECTURE.md",
+    demoLabel: "Architecture docs",
+    color: "#a78bfa",
+  },
+  {
+    id: "booksphere",
+    title: "BookSphere",
+    subtitle: "Data structure-powered online bookstore",
+    category: "Full-stack Engineering",
+    summary: "A React and Supabase bookstore that applies algorithms to search, recommendations, cart operations, and delivery routing.",
+    highlights: [
+      "Used Dijkstra’s algorithm for delivery routing and hash maps for cart operations",
+      "Implemented Supabase Auth with email and Google OAuth, JWT sessions, and row-level security",
+      "Added browser tests with Selenium 4 and Cucumber BDD",
+    ],
+    techStack: ["React 18", "Supabase", "PostgreSQL", "Selenium", "Cucumber"],
+    githubUrl: "https://github.com/Varadha9/BookSphere",
+    demoUrl: "https://booksphere-dun.vercel.app",
+    demoLabel: "Live demo",
+    color: "#ffa24c",
+  },
+  {
+    id: "stockify",
+    title: "Stockify",
+    subtitle: "Offline-first Android inventory app",
+    category: "Mobile Engineering",
+    summary: "A Java Android app for tracking retail inventory without relying on a network connection.",
+    highlights: ["Barcode scanning and a Material Design 3 dashboard", "WorkManager notifications and CSV/JSON backup", "GitHub Actions CI pipeline"],
+    techStack: ["Java", "Android", "WorkManager", "Material 3", "GitHub Actions"],
+    githubUrl: "https://github.com/Varadha9/Stockify",
+    color: "#00ff88",
   },
   {
     id: "automationselenium",
-    code: "HEIST-06",
-    title: "SELENIUM CI/CD QA PIPELINE",
-    subtitle: "Automated Regression & Continuous Delivery Suite",
-    client: "Pune City Quality Assurance",
-    threatLevel: "3-STAR",
-    difficulty: 3,
-    reward: "$800,000 EXP",
-    badge: "DEVOPS SUITE",
+    title: "Selenium CI/CD Automation Framework",
+    subtitle: "Automated testing for continuous delivery",
     category: "DevOps & QA",
-    summary: "End-to-end continuous integration and cross-browser automated testing framework integrated with Jenkins and GitHub Actions for continuous quality validation.",
-    highlights: [
-      "Comprehensive Page Object Model (POM) test architecture using Selenium WebDriver",
-      "Headless test execution matrix across Chrome, Firefox, and Safari containers",
-      "Automated test report generation with artifact attachment on test regressions",
-      "Jenkins pipeline triggering automated smoke and regression test passes"
-    ],
-    techStack: ["Selenium WebDriver", "Jenkins", "Docker", "Java", "TestNG", "Maven", "GitHub Actions"],
+    summary: "A Java test automation suite that runs through GitHub Actions on pushes and covers smoke, regression, cross-browser, and API testing.",
+    highlights: ["Selenium WebDriver and TestNG suites", "Maven-driven execution", "Automated checks through GitHub Actions"],
+    techStack: ["Java", "Selenium WebDriver", "TestNG", "Maven", "GitHub Actions"],
     githubUrl: "https://github.com/Varadha9/selenium-cicd-pipeline",
-    demoUrl: "https://github.com/Varadha9/selenium-cicd-pipeline#readme",
-    color: "#ffbe3b"
-  }
+    color: "#ffbe3b",
+  },
+  {
+    id: "travelagency",
+    title: "Travel Agency Management System",
+    subtitle: "REST APIs and server-rendered views",
+    category: "Backend Engineering",
+    summary: "A Node.js and Express application with MySQL persistence, EJS views, middleware logging, and an MVC structure.",
+    highlights: ["RESTful CRUD endpoints", "Server-rendered EJS views backed by MySQL", "Request logging through Express middleware"],
+    techStack: ["Node.js", "Express", "MySQL", "EJS", "REST"],
+    githubUrl: "https://github.com/Varadha9/travel-agency",
+    color: "#2ee6d6",
+  },
+];
+
+export const PROJECTS_DATA = [
+  ...resumeProjects,
+  ...additionalProjects,
 ];

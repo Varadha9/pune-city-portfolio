@@ -1,0 +1,228 @@
+[
+  {
+    "name": "pune-city-portfolio",
+    "url": "https://github.com/Varadha9/pune-city-portfolio",
+    "description": "Varad Mandhare's Pune City portfolio",
+    "language": "JavaScript",
+    "updated": "2026-12-04T10:35:57Z"
+  },
+  {
+    "name": "attendance-planner",
+    "url": "https://github.com/Varadha9/attendance-planner",
+    "description": "🎓 CampusTrack - 75% Attendance & Bunk Planner mobile application for students built with React Native",
+    "language": "JavaScript",
+    "updated": "2026-11-29T17:32:34Z"
+  },
+  {
+    "name": "food-delivery-eta-mlops",
+    "url": "https://github.com/Varadha9/food-delivery-eta-mlops",
+    "language": "Python",
+    "updated": "2026-11-29T14:08:49Z"
+  },
+  {
+    "name": "food-delivery-eta-mlops-system-design",
+    "url": "https://github.com/Varadha9/food-delivery-eta-mlops-system-design",
+    "language": "Python",
+    "updated": "2026-11-29T14:08:46Z"
+  },
+  {
+    "name": "mlops-assignments",
+    "url": "https://github.com/Varadha9/mlops-assignments",
+    "language": "HTML",
+    "updated": "2026-11-23T16:28:49Z"
+  },
+  {
+    "name": "nexusops",
+    "url": "https://github.com/Varadha9/nexusops",
+    "language": "Java",
+    "updated": "2026-11-20T05:41:48Z",
+    "fork": true
+  },
+  {
+    "name": "multi-tenant-saas-platform",
+    "url": "https://github.com/Varadha9/multi-tenant-saas-platform",
+    "description": "A modular, enterprise-grade multi-tenant SaaS platform where businesses can sign up, create isolated workspaces, activate modules (CRM, Inventory, HRMS, HelpDesk), and manage operations.",
+    "language": "TeX",
+    "updated": "2026-11-19T16:49:13Z"
+  },
+  {
+    "name": "AR_GemHunter",
+    "url": "https://github.com/Varadha9/AR_GemHunter",
+    "description": "Optimized Mobile Augmented Reality (AR) Game with Gameplay Mechanics, Real-Time Scoring, and AR UI Overlays built with Unity",
+    "language": "ShaderLab",
+    "updated": "2026-10-28T10:17:48Z"
+  },
+  {
+    "name": "Build-a-basic-AR-app-that-overlays-a-3D-model-on-a-marker",
+    "url": "https://github.com/Varadha9/Build-a-basic-AR-app-that-overlays-a-3D-model-on-a-marker",
+    "description": "Build a basic AR app that overlays a 3D model on a marker",
+    "language": "C#",
+    "updated": "2026-10-27T15:29:31Z"
+  },
+  {
+    "name": "Vuforia_CylinderTracking",
+    "url": "https://github.com/Varadha9/Vuforia_CylinderTracking",
+    "language": "C#",
+    "updated": "2026-10-27T14:40:48Z"
+  },
+  {
+    "name": "house-price-model-monitoring",
+    "url": "https://github.com/Varadha9/house-price-model-monitoring",
+    "description": "MLOps Assignment 5: Production House Price Prediction Model Monitoring System (Data Drift & Concept Drift Detection)",
+    "language": "HTML",
+    "updated": "2026-10-27T04:42:56Z"
+  },
+  {
+    "name": "BrewBox",
+    "url": "https://github.com/Varadha9/BrewBox",
+    "description": "BrewBox — Specialty Coffee & Tea E-Commerce Mobile App built with React Native & TypeScript",
+    "language": "TypeScript",
+    "updated": "2026-10-26T16:25:21Z"
+  },
+  {
+    "name": "ADT23SOCB1574-drift-retraining-pipeline",
+    "url": "https://github.com/Varadha9/ADT23SOCB1574-drift-retraining-pipeline",
+    "language": "HTML",
+    "updated": "2026-10-22T09:28:18Z"
+  },
+  {
+    "name": "CPAD",
+    "url": "https://github.com/Varadha9/CPAD",
+    "description": "CPAD Assignment 1 — Personal Developer Portfolio (React Native + TypeScript)",
+    "language": "TypeScript",
+    "updated": "2026-10-01T04:06:58Z"
+  },
+  {
+    "name": "AR-Historical-Monument-App",
+    "url": "https://github.com/Varadha9/AR-Historical-Monument-App",
+    "description": "Augmented Reality (AR) Android application featuring real-time 256-bit optical spatial hash marker tracking and interactive 3D historical monument reconstruction.",
+    "language": "HTML",
+    "updated": "2026-09-09T06:11:51Z"
+  },
+  {
+    "name": "RideX",
+    "url": "https://github.com/Varadha9/RideX",
+    "description": "Production-grade cab booking microservices backend — Spring Boot, Kafka, Redis GEO, RabbitMQ, MySQL, PostgreSQL",
+    "language": "Java",
+    "updated": "2026-09-08T16:37:27Z"
+  },
+  {
+    "name": "customer-purchase-fastapi-docker",
+    "url": "https://github.com/Varadha9/customer-purchase-fastapi-docker",
+    "description": "Deploy a pre-trained machine learning model (Scikit-learn) as a REST API using FastAPI and Docker with Pydantic validation, container healthchecks, and test suites.",
+    "language": "Python",
+    "updated": "2026-09-08T04:49:02Z"
+  },
+  {
+    "name": "edge-device-anomaly-detection",
+    "url": "https://github.com/Varadha9/edge-device-anomaly-detection",
+    "language": "Python",
+    "updated": "2026-09-02T13:58:19Z"
+  },
+  {
+    "name": "http-server-from-scratch",
+    "url": "https://github.com/Varadha9/http-server-from-scratch",
+    "description": "RFC 9112 compliant HTTP/1.1 server built from raw TCP sockets with Java 21 Virtual Threads, routing, middleware, and static file server",
+    "language": "Java",
+    "updated": "2026-08-29T16:56:30Z"
+  },
+  {
+    "name": "MLOps",
+    "url": "https://github.com/Varadha9/MLOps",
+    "description": "MLOps Assignment 2 - End-to-end ML pipeline with experiment tracking, model registry, CI/CD and monitoring",
+    "language": "Python",
+    "updated": "2026-08-25T04:54:11Z"
+  },
+  {
+    "name": "ELEVARE",
+    "url": "https://github.com/Varadha9/ELEVARE",
+    "language": "Jupyter Notebook",
+    "updated": "2026-08-03T16:21:47Z"
+  },
+  {
+    "name": "kumbhathon-smart-redistribution",
+    "url": "https://github.com/Varadha9/kumbhathon-smart-redistribution",
+    "description": "AI-powered food redistribution platform connecting NGOs to eliminate food waste and hunger | Kumbhathon Project",
+    "language": "JavaScript",
+    "updated": "2026-07-22T15:50:14Z"
+  },
+  {
+    "name": "BookSphere",
+    "url": "https://github.com/Varadha9/BookSphere",
+    "description": "Smart E-Commerce Platform — every feature powered by a specific Data Structure. Java DSA showcase project.",
+    "language": "JavaScript",
+    "homepage": "https://booksphere-dun.vercel.app",
+    "updated": "2026-06-20T09:43:12Z"
+  },
+  {
+    "name": "selenium-cicd-pipeline",
+    "url": "https://github.com/Varadha9/selenium-cicd-pipeline",
+    "language": "Java",
+    "updated": "2026-06-20T05:29:03Z"
+  },
+  {
+    "name": "VisionEO",
+    "url": "https://github.com/Varadha9/VisionEO",
+    "description": "Multimodal Edge AI for ISRO Earth Observation Imagery — INNOVENT-27",
+    "language": "Python",
+    "updated": "2026-06-11T09:01:36Z"
+  },
+  {
+    "name": "Stockify",
+    "url": "https://github.com/Varadha9/Stockify",
+    "description": "📦 Stockify — Offline-first Android inventory management app for small retail businesses. Track stock, scan barcodes, get low-stock alerts, and export reports — all from your phone.",
+    "language": "Java",
+    "updated": "2026-06-07T17:12:57Z"
+  },
+  {
+    "name": "travel-agency",
+    "url": "https://github.com/Varadha9/travel-agency",
+    "description": "Travel Agency Management System - Node.js + Express + MySQL + EJS",
+    "language": "EJS",
+    "updated": "2026-06-06T15:38:30Z"
+  },
+  {
+    "name": "CyberScope-AI",
+    "url": "https://github.com/Varadha9/CyberScope-AI",
+    "language": "Python",
+    "updated": "2026-06-05T17:30:34Z"
+  },
+  {
+    "name": "stockify-privacy",
+    "url": "https://github.com/Varadha9/stockify-privacy",
+    "language": "HTML",
+    "updated": "2026-06-01T17:24:15Z"
+  },
+  {
+    "name": "Drishti",
+    "url": "https://github.com/Varadha9/Drishti",
+    "description": "Bharat Multimodal EO AI - ISRO Satellite Vision + Indic NLP for Disaster Management, Agriculture & Climate Monitoring",
+    "language": "Python",
+    "updated": "2026-04-23T16:15:55Z"
+  },
+  {
+    "name": "Student-Attendance-system",
+    "url": "https://github.com/Varadha9/Student-Attendance-system",
+    "description": "Basic Student Attendance system for class students ",
+    "language": "PHP",
+    "updated": "2026-04-09T15:25:59Z"
+  },
+  {
+    "name": "LearnSpace",
+    "url": "https://github.com/Varadha9/LearnSpace",
+    "language": "HTML",
+    "updated": "2026-04-06T01:54:26Z"
+  },
+  {
+    "name": "jenkins-demo",
+    "url": "https://github.com/Varadha9/jenkins-demo",
+    "language": "CSS",
+    "updated": "2026-03-31T04:15:36Z"
+  },
+  {
+    "name": "Akinator",
+    "url": "https://github.com/Varadha9/Akinator",
+    "language": "JavaScript",
+    "updated": "2026-03-23T15:34:20Z"
+  }
+]

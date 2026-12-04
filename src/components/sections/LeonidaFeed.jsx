@@ -3,7 +3,7 @@ import { audioManager } from '../../utils/audio';
 
 const POSTS = [
   { id:0, user:'PuneCityTechReview', handle:'@pune_tech', time:'12m ago', tag:'INFRASTRUCTURE', verified:true,
-    text:'⚡ RideX benchmarked: 9 Spring Boot microservices handling Kafka event choreography with sub-millisecond Redis GEO driver indexing. Downtown congestion solved in code.',
+    text:'⚡ RideX uses Spring Boot, Kafka events, and Redis GEO to coordinate booking, dispatch, and trip updates.',
     likes:4200, comments:342, shares:890 },
   { id:1, user:'PuneTechDaily', handle:'@pune_tech_daily', time:'48m ago', tag:'VIRAL', verified:false,
     text:'🐊 PUNE DEVELOPER attempts to deploy Kubernetes cluster to production on Friday at 5 PM with zero tests. Miraculously saved by automated Jenkins Selenium pipeline.',

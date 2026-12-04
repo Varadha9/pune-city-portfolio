@@ -1,114 +1,142 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { ArrowRight, Search } from 'lucide-react';
+import { GithubIcon } from '../icons/BrandIcons';
+import repositories from '../../data/githubProjects.json';
 import { PROJECTS_DATA } from '../../data/projects';
 import { audioManager } from '../../utils/audio';
 
-const CATS = ['ALL', ...new Set(PROJECTS_DATA.map(project => project.category))];
+const dossiersByUrl = new Map(PROJECTS_DATA.map((project, rank) => [project.githubUrl, { ...project, rank }]));
+const dossiers = repositories.map(repo => {
+  const project = dossiersByUrl.get(repo.url);
+  return {
+    id: repo.name,
+    title: repo.name,
+    category: 'Other repositories',
+    color: '#2ee6d6',
+    rank: Infinity,
+    ...project,
+    summary: project?.summary ?? repo.description,
+    techStack: project?.techStack ?? (repo.language ? [repo.language] : []),
+    githubUrl: repo.url,
+    demoUrl: project?.demoUrl ?? repo.homepage,
+    demoLabel: project?.demoLabel ?? (repo.homepage ? 'Live demo' : undefined),
+    language: repo.language,
+    updated: repo.updated,
+    fork: repo.fork,
+    archived: repo.archived,
+    searchText: [repo.name, repo.description, repo.language, project?.title, project?.summary, ...(project?.techStack ?? [])].join(' ').toLowerCase(),
+  };
+});
+const categories = [...new Set(dossiers.map(project => project.category))].sort();
+const languages = [...new Set(dossiers.map(project => project.language).filter(Boolean))].sort();
+const dateFormat = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const comparators = {
+  featured: (a, b) => a.rank - b.rank || b.updated.localeCompare(a.updated),
+  recent: (a, b) => b.updated.localeCompare(a.updated),
+  alphabetical: (a, b) => a.title.localeCompare(b.title),
+};
 
 export default function MissionsGrid({ onSelectMission }) {
-  const [filter, setFilter] = useState('ALL');
-
-  const filtered = filter === 'ALL' ? PROJECTS_DATA : PROJECTS_DATA.filter(p => p.category === filter);
-
-  const handleLaunch = p => {
-    audioManager.playClick();
-    onSelectMission(p);
-  };
-
-  const addPing = (e, el) => {
-    const r = el.getBoundingClientRect();
-    const ping = document.createElement('span');
-    ping.className = 'ping';
-    ping.style.left = (e.clientX - r.left) + 'px';
-    ping.style.top  = (e.clientY - r.top)  + 'px';
-    el.appendChild(ping);
-    setTimeout(() => ping.remove(), 900);
-  };
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('');
+  const [language, setLanguage] = useState('');
+  const [sort, setSort] = useState('featured');
+  const search = query.trim().toLowerCase();
+  const results = dossiers.filter(project => (
+    (!category || project.category === category) &&
+    (!language || project.language === language) &&
+    project.searchText.includes(search)
+  )).sort(comparators[sort]);
 
   return (
-    <section className="sec" id="missions">
-      <div style={{ maxWidth:1180, margin:'0 auto', padding:'0 20px' }}>
-        {/* Header */}
-        <div className="sec-head reveal">
+    <section className="sec" id="missions" aria-labelledby="missions-title">
+      <div className="archive-library-inner">
+        <div className="sec-head reveal dossier-title">
           <span className="kicker kicker-hot">Pune City Heists &amp; Contracts</span>
-          <h2 className="display">Mission <em>Dossiers</em></h2>
-          <p style={{ color:'var(--mute)', margin:0 }}>Select a classified mission to launch the architectural debrief.</p>
+          <h1 id="missions-title" className="display">Mission <em>Dossiers</em></h1>
+          <p>Explore the projects, code, and available demos.</p>
         </div>
 
-        {/* Filters */}
-        <div style={{ display:'flex', flexWrap:'wrap', gap:8, marginBottom:32 }}>
-          {CATS.map(cat => (
-            <button
-              key={cat}
-              aria-pressed={filter === cat}
-              onClick={() => { audioManager.playClick(); setFilter(cat); }}
-              style={{
-                minHeight:40, padding:'0 18px', borderRadius:999,
-                border:`1px solid ${filter === cat ? 'var(--hot)' : 'var(--edge)'}`,
-                background: filter === cat ? 'var(--hot)' : 'var(--glass)',
-                color: filter === cat ? '#fff' : 'var(--mute)',
-                cursor:'pointer', fontWeight:600, fontSize:'.85rem',
-                transition:'all .2s',
-              }}
-            >
-              {cat === 'ALL' ? 'All Contracts' : cat.split('&')[0].trim()}
-            </button>
-          ))}
+        <div id="repository-list" className="archive-controls" tabIndex={-1}>
+          <label className="archive-search">
+            <span>Search projects</span>
+            <span className="archive-search-field">
+              <Search size={18} aria-hidden="true" />
+              <input type="search" value={query} onChange={event => setQuery(event.target.value)}
+                placeholder="Name, stack, or keyword" />
+            </span>
+          </label>
+          <label>
+            <span>Category</span>
+            <select value={category} onChange={event => setCategory(event.target.value)}>
+              <option value="">All categories</option>
+              {categories.map(name => <option key={name}>{name}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>Language</span>
+            <select value={language} onChange={event => setLanguage(event.target.value)}>
+              <option value="">All languages</option>
+              {languages.map(name => <option key={name}>{name}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>Sort by</span>
+            <select value={sort} onChange={event => setSort(event.target.value)}>
+              <option value="featured">Featured first</option>
+              <option value="recent">Recently updated</option>
+              <option value="alphabetical">Name A–Z</option>
+            </select>
+          </label>
         </div>
+        <p className="archive-results" role="status">{results.length} of {dossiers.length} projects</p>
 
-        {/* Grid */}
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(min(100%, 320px),1fr))', gap:18 }}>
-          {filtered.map(p => (
-            <article
-              key={p.id}
-              className="card reveal"
-              style={{ display:'flex', flexDirection:'column', justifyContent:'space-between', padding:'24px' }}
-              onPointerEnter={e => addPing(e, e.currentTarget)}
-            >
-              {/* Accent glow */}
-              <div style={{ position:'absolute', top:-40, right:-40, width:120, height:120, borderRadius:'50%', background:p.color, filter:'blur(40px)', opacity:.18, pointerEvents:'none' }} />
+        {results.length ? (
+          <div className="archive-grid">
+            {results.map(project => {
+              const visibleStack = project.techStack.slice(0, 4);
+              return (
+                <article key={project.githubUrl} className="card reveal project-card"
+                  style={{ '--dossier-accent': project.color }}>
+                  <div className="dossier-card-content">
+                    <div className="dossier-card-meta">
+                      <span>{project.badge ?? project.language ?? 'GitHub project'}</span>
+                      {project.fork && <span>Fork</span>}
+                      {project.archived && <span>Archived</span>}
+                      <time dateTime={project.updated}>{dateFormat.format(new Date(project.updated))}</time>
+                    </div>
+                    <h2 className="dossier-card-title">{project.title}</h2>
+                    {project.subtitle && <p className="dossier-card-subtitle">{project.subtitle}</p>}
+                    {project.summary && <p className="dossier-card-summary">{project.summary}</p>}
+                    {(visibleStack.length > 1 || (project.badge && visibleStack.length > 0)) && (
+                      <ul className="dossier-tags" aria-label="Technologies">
+                        {visibleStack.map(tech => <li key={tech}>{tech}</li>)}
+                        {project.techStack.length > 4 && <li>+{project.techStack.length - 4}</li>}
+                      </ul>
+                    )}
+                  </div>
 
-              <div>
-                {/* Top row */}
-                <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', paddingBottom:12, marginBottom:16, borderBottom:'1px solid var(--edge)' }}>
-                  <span style={{ fontFamily:'var(--f-mono)', fontSize:'.68rem', letterSpacing:'.14em', textTransform:'uppercase', color:'var(--mute)' }}>{p.code}</span>
-                  <span style={{ padding:'3px 8px', borderRadius:6, background:'rgba(255,79,154,.15)', border:'1px solid rgba(255,79,154,.3)', fontFamily:'var(--f-mono)', fontSize:'.65rem', fontWeight:700, letterSpacing:'.1em', textTransform:'uppercase', color:'var(--hot)' }}>{p.badge}</span>
-                </div>
-
-                {/* Title */}
-                <h3 style={{ fontFamily:'var(--f-display)', fontWeight:400, fontSize:'1.4rem', textTransform:'uppercase', lineHeight:1, margin:'0 0 6px', transition:'color .2s' }}
-                  onMouseEnter={e => e.currentTarget.style.color='var(--hot)'}
-                  onMouseLeave={e => e.currentTarget.style.color=''}
-                >{p.title}</h3>
-                <p style={{ fontFamily:'var(--f-mono)', fontSize:'.72rem', color:'var(--sea)', fontWeight:600, margin:'0 0 10px', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{p.subtitle}</p>
-                <p style={{ fontSize:'.88rem', color:'var(--mute)', lineHeight:1.6, margin:'0 0 16px', display:'-webkit-box', WebkitLineClamp:3, WebkitBoxOrient:'vertical', overflow:'hidden' }}>{p.summary}</p>
-
-                {/* Tech badges */}
-                <div style={{ display:'flex', flexWrap:'wrap', gap:6, marginBottom:20 }}>
-                  {p.techStack.slice(0,4).map(t => (
-                    <span key={t} style={{ padding:'3px 8px', borderRadius:6, background:'rgba(255,255,255,.05)', border:'1px solid var(--edge)', fontFamily:'var(--f-mono)', fontSize:'.65rem', color:'var(--mute)' }}>{t}</span>
-                  ))}
-                  {p.techStack.length > 4 && (
-                    <span style={{ padding:'3px 8px', borderRadius:6, background:'rgba(255,255,255,.05)', border:'1px solid var(--edge)', fontFamily:'var(--f-mono)', fontSize:'.65rem', color:'var(--mute)' }}>+{p.techStack.length - 4}</span>
-                  )}
-                </div>
-              </div>
-
-              {/* Bottom */}
-              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', paddingTop:16, borderTop:'1px solid var(--edge)' }}>
-                <div>
-                  <p style={{ fontFamily:'var(--f-mono)', fontSize:'.62rem', textTransform:'uppercase', color:'var(--mute)', margin:0 }}>Reward</p>
-                  <p style={{ fontFamily:'var(--f-display)', fontSize:'1.1rem', color:'#7dff9a', margin:0 }}>{p.reward}</p>
-                </div>
-                <button
-                  className="btn btn-hot btn-sm"
-                  onClick={() => handleLaunch(p)}
-                >
-                  Launch →
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
+                  <div className="project-card-actions">
+                    <a className="btn btn-glass btn-sm" href={project.githubUrl} target="_blank" rel="noreferrer"
+                      aria-label={`GitHub repository for ${project.title}`}>
+                      <GithubIcon className="w-4 h-4" /> GitHub
+                    </a>
+                    {project.demoLabel === 'Live demo' && (
+                      <a className="btn btn-glass btn-sm" href={project.demoUrl} target="_blank" rel="noreferrer">Demo</a>
+                    )}
+                    <button className="btn btn-hot btn-sm" type="button"
+                      aria-label={`Open dossier for ${project.title}`}
+                      onClick={() => { audioManager.playClick(); onSelectMission(project); }}>
+                      Open dossier <ArrowRight size={14} aria-hidden="true" />
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <p className="archive-empty">No projects match. Try a different search or filter.</p>
+        )}
       </div>
     </section>
   );

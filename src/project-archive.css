@@ -1,0 +1,149 @@
+.archive-page { padding-top: 64px; }
+.archive-page > .sec:first-child { padding-top: clamp(32px, 5vw, 64px); }
+.archive-library-inner { max-width: 1180px; margin-inline: auto; padding-inline: 20px; }
+
+.archive-skip {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  z-index: 60;
+  padding: 8px 12px;
+  background: var(--text);
+  color: var(--ink);
+  transform: translateY(-150%);
+}
+.archive-skip:focus { transform: none; }
+
+.archive-controls {
+  display: grid;
+  grid-template-columns: minmax(185px, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.archive-controls label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  font-size: .8rem;
+  font-weight: 600;
+}
+.archive-search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 12px;
+}
+.archive-search-field, .archive-controls select {
+  min-width: 0;
+  min-height: 46px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--ink-2);
+  color: var(--text);
+}
+.archive-search-field svg { flex: none; color: var(--sea); }
+.archive-search-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 8px;
+  background: transparent;
+}
+.archive-controls select { width: 100%; padding-inline: 10px; }
+.archive-results { margin: 18px 0 14px; color: var(--mute); font: .78rem var(--f-mono); }
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dossier-title p { margin: 0; color: var(--mute); }
+.dossier-title h1.display {
+  animation: dossierTitleIn .85s cubic-bezier(.18,.7,.2,1) both;
+  animation-timeline: auto;
+}
+@keyframes dossierTitleIn {
+  from { opacity: 0; translate: 0 16px; clip-path: inset(0 100% -.24em 0); }
+  to { opacity: 1; translate: 0 0; clip-path: inset(-.22em -.28em); }
+}
+.archive-page.archive-turbo .dossier-title h1.display { animation-duration: .425s; }
+.project-card { isolation: isolate; }
+.project-card::before, .project-card::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.project-card::before {
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 90% 0%, color-mix(in srgb, var(--dossier-accent) 20%, transparent), transparent 70%);
+}
+.project-card::after {
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--dossier-accent), transparent 90%);
+  opacity: .8;
+  transform-origin: left;
+}
+.project-card-actions { flex-wrap: wrap; }
+.dossier-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--edge);
+  color: var(--dossier-accent);
+  font: 600 .68rem var(--f-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.dossier-card-meta time { margin-left: auto; color: var(--mute); font-weight: 400; }
+.dossier-card-title {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+  font: 400 1.4rem/1.15 var(--f-display);
+  text-transform: uppercase;
+}
+.dossier-card-subtitle { margin: 0 0 10px; color: var(--sea); font: .76rem/1.5 var(--f-mono); }
+.dossier-card-summary { margin: 0 0 16px; font-size: .88rem; line-height: 1.6; color: var(--mute); }
+.dossier-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.dossier-tags li {
+  padding: 3px 8px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--glass);
+  color: var(--mute);
+  font: .65rem var(--f-mono);
+}
+.archive-empty { padding: 30px 0; color: var(--mute); }
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 80%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .project-card { view-timeline-name: --dossier-frame; }
+    .project-card::after {
+      animation: dossierFrame linear both;
+      animation-timeline: --dossier-frame;
+      animation-range: entry 4% entry 64%;
+    }
+  }
+}
+@keyframes dossierFrame {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: .8; }
+}
+@media (max-width: 760px) {
+  .archive-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .archive-search { grid-column: 1 / -1; }
+}

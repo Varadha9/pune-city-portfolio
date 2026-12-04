@@ -81,11 +81,11 @@ export const PROTAGONIST_PROFILE = {
   status: "ACTIVE / WANTED FOR ULTRA-SCALABLE CODE",
   wantedStars: 5,
   bounty: "$5,000,000",
-  bio: "Backend-focused systems engineer and mobile architect who builds high-concurrency microservices, native mobile ecosystems, and hardware-accelerated AI models. Known in the Pune tech scene for turning distributed spaghetti into rock-solid 99.99% uptime architectures.",
+  bio: "B.Tech IT student at MIT ADT University in Pune, focused on backend engineering, REST APIs, DevOps, and test automation. I build JWT-secured APIs, containerized services, and CI/CD pipelines.",
   contacts: {
     email: "varadmandhare924@gmail.com",
     github: "https://github.com/Varadha9",
-    linkedin: "https://www.linkedin.com/in/varad-mandhare-851893291/",
+    linkedin: "https://linkedin.com/in/varad-mandhare",
     githubHandle: "@Varadha9"
   },
   stats: [

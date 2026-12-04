@@ -1,42 +1,38 @@
-import React, { useState, useEffect, useLayoutEffect, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect } from 'react';
 import LoadingScreen from './components/LoadingScreen';
 import TopNav from './components/hud/TopNav';
 import HeroSection from './components/sections/HeroSection';
-import MissionsGrid from './components/sections/MissionsGrid';
 import WeaponWheel from './components/sections/WeaponWheel';
 import CharacterBio from './components/sections/CharacterBio';
 import LeonidaFeed from './components/sections/LeonidaFeed';
 import BurnerPhone from './components/sections/BurnerPhone';
-import MissionModal from './components/sections/MissionModal';
 import CheatCodeConsole from './components/eastereggs/CheatCodeConsole';
 import { audioManager } from './utils/audio';
+import usePortfolioHud from './hooks/usePortfolioHud';
 import { PROTAGONIST_PROFILE } from './data/skills';
 
-export default function App() {
-  const [isLoaded, setIsLoaded]         = useState(false);
-  const [isTurbo, setIsTurbo]           = useState(false);
-  const [selectedMission, setSelectedMission] = useState(null);
-  const [isPhoneOpen, setIsPhoneOpen]   = useState(false);
-  const [isConsoleOpen, setIsConsoleOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
-  const [wantedRequest, setWantedRequest] = useState(0);
-  const [notice, setNotice] = useState('');
+const sections = ['hero', 'weapons', 'bio', 'feed'];
 
-  const toggleTurbo = useCallback(() => setIsTurbo(enabled => !enabled), []);
-  const requestWanted = useCallback(() => setWantedRequest(request => request + 1), []);
+export default function App() {
+  const [entrySection] = useState(() => sections.find(id => location.hash === '#' + id));
+  const [isLoaded, setIsLoaded] = useState(Boolean(entrySection));
+  const [activeSection, setActiveSection] = useState('hero');
+  const { isTurbo, notice, copySiteLink, navProps, phoneProps, consoleProps } = usePortfolioHud();
+
   const enterPortfolio = () => {
     if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
     setIsLoaded(true);
   };
 
   useLayoutEffect(() => {
-    if (isLoaded) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [isLoaded]);
+    if (!isLoaded) return;
+    if (entrySection) document.getElementById(entrySection)?.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [entrySection, isLoaded]);
 
   // Scroll section tracking
   useEffect(() => {
     if (!isLoaded) return;
-    const sections = ['hero','missions','weapons','bio','feed'];
     const handleScroll = () => {
       const pos = window.scrollY + 300;
       for (const s of sections) {
@@ -70,67 +66,21 @@ export default function App() {
     return () => rv.disconnect();
   }, [isLoaded]);
 
-  useEffect(() => {
-    if (!notice) return;
-    const timeout = setTimeout(() => setNotice(''), 3200);
-    return () => clearTimeout(timeout);
-  }, [notice]);
-
-  const copySiteLink = async () => {
-    try {
-      await navigator.clipboard.writeText(location.href);
-      setNotice('Link copied');
-    } catch {
-      window.prompt('Copy this portfolio link', location.href);
-    }
-  };
-
-  const shareSite = async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: 'Varad Mandhare Portfolio', url: location.href });
-        return;
-      } catch (error) {
-        if (error.name === 'AbortError') return;
-      }
-    }
-    await copySiteLink();
-  };
-
   if (!isLoaded) return <LoadingScreen onComplete={enterPortfolio} />;
 
   return (
     <div style={{ minHeight:'100vh', background:'var(--ink)', color:'var(--text)' }}>
       <div className={`toast-bar${notice ? ' show' : ''}`} role="status">{notice}</div>
 
-      <TopNav
-        wantedRequest={wantedRequest}
-        onShare={shareSite}
-        onOpenPhone={() => setIsPhoneOpen(true)}
-        onOpenConsole={() => setIsConsoleOpen(true)}
-      />
+      <TopNav {...navProps} />
 
-      <HeroSection
-        isTurbo={isTurbo}
-        onExploreMissions={() => document.getElementById('missions')?.scrollIntoView()}
-        onOpenPhone={() => setIsPhoneOpen(true)}
-      />
-
-      <MissionsGrid onSelectMission={setSelectedMission} />
-
+      <HeroSection isTurbo={isTurbo} onOpenPhone={navProps.onOpenPhone} />
       <WeaponWheel />
       <CharacterBio />
       <LeonidaFeed />
 
-      <MissionModal mission={selectedMission} onClose={() => setSelectedMission(null)} />
-      <BurnerPhone isOpen={isPhoneOpen} onClose={() => setIsPhoneOpen(false)} />
-      <CheatCodeConsole
-        isOpen={isConsoleOpen}
-        onClose={() => setIsConsoleOpen(false)}
-        onToggleTurbo={toggleTurbo}
-        isTurbo={isTurbo}
-        onWanted={requestWanted}
-      />
+      <BurnerPhone {...phoneProps} />
+      <CheatCodeConsole {...consoleProps} />
 
       {/* Footer */}
       <footer style={{ paddingBlock:'64px 40px', background:'linear-gradient(180deg,var(--ink),#120b1e)', borderTop:'1px solid var(--edge)' }}>
@@ -139,7 +89,7 @@ export default function App() {
           <div style={{ display:'flex', flexWrap:'wrap', alignItems:'center', justifyContent:'space-between', gap:16, padding:'22px 24px', borderRadius:16, background:'var(--glass)', border:'1px solid var(--edge)', marginBottom:28 }}>
             <p style={{ margin:0, fontWeight:600, fontSize:'1.05rem' }}>Building something? Send this to your crew.</p>
             <div style={{ display:'flex', gap:10 }}>
-              <button className="btn btn-hot btn-sm" onClick={shareSite}>Share site</button>
+              <button className="btn btn-hot btn-sm" onClick={navProps.onShare}>Share site</button>
               <button className="btn btn-glass btn-sm" onClick={copySiteLink}>Copy link</button>
             </div>
           </div>
@@ -150,7 +100,7 @@ export default function App() {
             <div>
               <span style={{ fontFamily:'var(--f-mono)', fontSize:'.7rem', letterSpacing:'.16em', textTransform:'uppercase', color:'var(--hot)' }}>Behind the portfolio</span>
               <h2 className="display" style={{ fontSize:'clamp(1.8rem,4vw,3rem)', margin:'.15em 0 .3em' }}>Made by a <em style={{ fontStyle:'normal', fontFamily:'var(--f-script)', textTransform:'none', color:'var(--sea)', fontSize:'1.1em' }}>builder</em></h2>
-              <p style={{ color:'#e3dbe9', maxWidth:'62ch', margin:'0 0 12px' }}>Hi, I'm Varad Mandhare — a backend systems engineer and mobile architect. I built this portfolio to showcase high-throughput microservices, native mobile apps, and edge AI projects. Hand-crafted with React, Three.js, and Web Audio API.</p>
+              <p style={{ color:'#e3dbe9', maxWidth:'62ch', margin:'0 0 12px' }}>Hi, I’m Varad Mandhare, a B.Tech IT student at MIT ADT University. My projects focus on REST APIs, database-backed applications, CI/CD, and test automation.</p>
               <div style={{ display:'flex', flexWrap:'wrap', gap:10, marginTop:18 }}>
                 <a href={PROTAGONIST_PROFILE.contacts.github} target="_blank" rel="noreferrer" className="btn btn-glass btn-sm">GitHub ↗</a>
                 <a href={PROTAGONIST_PROFILE.contacts.linkedin} target="_blank" rel="noreferrer" className="btn btn-glass btn-sm">LinkedIn ↗</a>
@@ -170,11 +120,11 @@ export default function App() {
       {/* Mobile tab bar */}
       <nav className="tabbar" aria-label="Quick sections">
         {[
-          { href:'#missions', label:'Heists',  icon:<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="3"/></svg> },
+          { href:`${import.meta.env.BASE_URL}projects/`, label:'Projects', icon:<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="3"/></svg> },
           { href:'#weapons',  label:'Arsenal', icon:<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="currentColor"/></svg> },
           { href:'#bio',      label:'Dossier', icon:<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg> },
           { href:'#feed',     label:'Wire',    icon:<svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/></svg> },
-          { href:'#',         label:'Phone',   icon:<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>, onClick: (e) => { e.preventDefault(); setIsPhoneOpen(true); } },
+          { href:'#',         label:'Phone',   icon:<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>, onClick: (e) => { e.preventDefault(); navProps.onOpenPhone(); } },
         ].map(item => (
           <a
             key={item.label}

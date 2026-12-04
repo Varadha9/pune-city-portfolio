@@ -1,11 +1,20 @@
-// Procedural Web Audio API sound generator for GTA VI portfolio
-// Zero external file dependencies - 100% reliable offline synth audio
+const CINEMATIC_AUDIO_KEY = 'portfolio-cinematic-audio';
+
+function readAudioPreference() {
+  try {
+    return localStorage.getItem(CINEMATIC_AUDIO_KEY) === 'on';
+  } catch {
+    return false;
+  }
+}
 
 class GTAAudioManager {
   constructor() {
     this.ctx = null;
     this.masterGain = null;
     this.volume = 0.3;
+    this.cinematicAudio = readAudioPreference();
+    this.ambience = null;
   }
 
   init() {
@@ -17,12 +26,100 @@ class GTAAudioManager {
       this.masterGain.connect(this.ctx.destination);
     }
     if (this.ctx.state === 'suspended') {
-      this.ctx.resume();
+      this.ctx.resume().catch(() => {});
+    }
+  }
+
+  setCinematicAudio(enabled) {
+    this.cinematicAudio = enabled;
+    try {
+      localStorage.setItem(CINEMATIC_AUDIO_KEY, enabled ? 'on' : 'off');
+    } catch {
+      // Keep the setting for this page if storage is unavailable.
+    }
+    this.masterGain?.gain.setValueAtTime(enabled ? this.volume : 0, this.ctx.currentTime);
+    if (enabled) {
+      this.startAmbience();
+      this.playTransition();
+    } else {
+      this.stopAmbience();
+    }
+  }
+
+  startAmbience() {
+    if (!this.cinematicAudio || this.ambience || document.hidden) return;
+    try {
+      this.init();
+      const { ctx } = this;
+      const output = ctx.createGain();
+      output.gain.setValueAtTime(0, ctx.currentTime);
+      output.gain.linearRampToValueAtTime(.11, ctx.currentTime + 1.2);
+      output.connect(this.masterGain);
+
+      const noise = ctx.createBufferSource();
+      const buffer = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
+      const samples = buffer.getChannelData(0);
+      for (let i = 0; i < samples.length; i++) {
+        const edge = Math.min(1, i / 1024, (samples.length - i - 1) / 1024);
+        samples[i] = (Math.random() * 2 - 1) * edge;
+      }
+      noise.buffer = buffer;
+      noise.loop = true;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 340;
+      filter.Q.value = .45;
+      noise.connect(filter).connect(output);
+
+      const tones = [55, 82.41].map(frequency => {
+        const oscillator = ctx.createOscillator();
+        const level = ctx.createGain();
+        oscillator.frequency.value = frequency;
+        level.gain.value = .16;
+        oscillator.connect(level).connect(output);
+        return oscillator;
+      });
+      const sources = [noise, ...tones];
+      sources.forEach(source => source.start());
+      this.ambience = { output, sources };
+    } catch {
+      // Audio may be unavailable on this browser.
+    }
+  }
+
+  stopAmbience() {
+    if (!this.ambience) return;
+    const { output, sources } = this.ambience;
+    this.ambience = null;
+    output.disconnect();
+    sources.forEach(source => source.stop());
+  }
+
+  playTransition() {
+    if (!this.cinematicAudio) return;
+    try {
+      this.init();
+      const { ctx } = this;
+      const now = ctx.currentTime;
+      const tone = ctx.createOscillator();
+      const level = ctx.createGain();
+      tone.type = 'sine';
+      tone.frequency.setValueAtTime(185, now);
+      tone.frequency.exponentialRampToValueAtTime(58, now + .31);
+      level.gain.setValueAtTime(.001, now);
+      level.gain.exponentialRampToValueAtTime(.16, now + .045);
+      level.gain.exponentialRampToValueAtTime(.001, now + .34);
+      tone.connect(level).connect(this.masterGain);
+      tone.start(now);
+      tone.stop(now + .35);
+    } catch {
+      // Audio may be unavailable on this browser.
     }
   }
 
   // Mechanical GTA HUD click sound
   playClick() {
+    if (!this.cinematicAudio) return;
     try {
       this.init();
       const osc = this.ctx.createOscillator();
@@ -46,6 +143,7 @@ class GTAAudioManager {
 
   // Police blip and wanted star siren
   playWantedAlert(stars = 1) {
+    if (!this.cinematicAudio) return;
     try {
       this.init();
       const now = this.ctx.currentTime;
@@ -78,6 +176,7 @@ class GTAAudioManager {
 
   // Triumphant GTA "Mission Passed" Fanfare
   playMissionPassed() {
+    if (!this.cinematicAudio) return;
     try {
       this.init();
       const notes = [

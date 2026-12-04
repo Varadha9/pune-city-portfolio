@@ -11,7 +11,7 @@ export default function CharacterBio() {
 
   const onTiltMove = (e) => {
     const el = cardRef.current;
-    if (!el) return;
+    if (!el || e.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const r = el.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width  - 0.5;
     const y = (e.clientY - r.top)  / r.height - 0.5;
@@ -35,7 +35,7 @@ export default function CharacterBio() {
           {/* Portrait card with tilt */}
           <div
             ref={cardRef}
-            className="tilt reveal"
+            className="tilt reveal profile-scan"
             onPointerMove={onTiltMove}
             onPointerLeave={onTiltLeave}
             style={{

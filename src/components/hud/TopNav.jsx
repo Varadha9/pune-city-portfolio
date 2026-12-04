@@ -1,22 +1,27 @@
 import React, { useState, useEffect } from 'react';
-import { PhoneCall, Terminal, Share2, Menu, X } from 'lucide-react';
+import { Clapperboard, PhoneCall, Terminal, Share2, Menu, X } from 'lucide-react';
 import WantedLevel from './WantedLevel';
 import RadioPlayer from './RadioPlayer';
 import { audioManager } from '../../utils/audio';
 
-export default function TopNav({ onOpenPhone, onOpenConsole, onShare, wantedRequest }) {
+const portfolioPath = import.meta.env.BASE_URL;
+const projectsPath = `${portfolioPath}projects/`;
+
+export default function TopNav({ onOpenPhone, onOpenConsole, onShare, wantedRequest, cinematicAudio, onToggleCinematicAudio, isProjects = false }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    const sections = ['hero','missions','weapons','bio','feed'];
+    if (isProjects || !('IntersectionObserver' in window)) return;
+    const sections = ['hero','weapons','bio','feed'];
     const io = new IntersectionObserver((entries) => {
       entries.forEach(en => {
         if (en.isIntersecting) setActiveSection(en.target.id);
@@ -27,18 +32,25 @@ export default function TopNav({ onOpenPhone, onOpenConsole, onShare, wantedRequ
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, []);
+  }, [isProjects]);
 
   const scrollTo = (id) => {
     audioManager.playClick();
     setMobileOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById(id)?.scrollIntoView();
   };
 
-
+  const openSection = (event, id) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (isProjects) {
+      audioManager.playTransition();
+      return;
+    }
+    event.preventDefault();
+    scrollTo(id);
+  };
 
   const navLinks = [
-    { id: 'missions', label: 'Heists' },
     { id: 'weapons',  label: 'Arsenal' },
     { id: 'bio',      label: 'Dossier' },
     { id: 'feed',     label: 'Live Wire' },
@@ -50,8 +62,8 @@ export default function TopNav({ onOpenPhone, onOpenConsole, onShare, wantedRequ
         {/* Logo */}
         <a
           className="topbar-brand"
-          href="#hero"
-          onClick={e => { e.preventDefault(); scrollTo('hero'); }}
+          href={`${portfolioPath}#hero`}
+          onClick={event => openSection(event, 'hero')}
           style={{ fontFamily:'var(--f-display)', fontSize:'1.35rem', letterSpacing:'.04em', textTransform:'uppercase', textDecoration:'none', whiteSpace:'nowrap', display:'flex', alignItems:'center', gap:8 }}
         >
           VARAD <span style={{ color:'var(--hot)' }}>VI</span>
@@ -63,13 +75,14 @@ export default function TopNav({ onOpenPhone, onOpenConsole, onShare, wantedRequ
           {navLinks.map(l => (
             <a
               key={l.id}
-              href={`#${l.id}`}
+              href={`${portfolioPath}#${l.id}`}
               className={activeSection === l.id ? 'on' : ''}
-              onClick={e => { e.preventDefault(); scrollTo(l.id); }}
+              onClick={event => openSection(event, l.id)}
             >
               {l.label}
             </a>
           ))}
+          <a href={projectsPath} onClick={() => audioManager.playTransition()} className={isProjects ? 'on' : ''} aria-current={isProjects ? 'page' : undefined}>All Projects</a>
         </nav>
 
         {/* HUD right */}
@@ -79,6 +92,12 @@ export default function TopNav({ onOpenPhone, onOpenConsole, onShare, wantedRequ
 
           {/* Radio */}
           <RadioPlayer />
+
+          <button type="button" className="cinematic-audio-toggle" aria-label="Cinematic Audio"
+            aria-pressed={cinematicAudio} title={cinematicAudio ? 'Cinematic Audio on' : 'Cinematic Audio off'}
+            onClick={onToggleCinematicAudio}>
+            <Clapperboard size={18} aria-hidden="true" />
+          </button>
 
           {/* Phone */}
           <button
@@ -134,13 +153,18 @@ export default function TopNav({ onOpenPhone, onOpenConsole, onShare, wantedRequ
           {navLinks.map(l => (
             <a
               key={l.id}
-              href={`#${l.id}`}
-              onClick={e => { e.preventDefault(); scrollTo(l.id); }}
+              href={`${portfolioPath}#${l.id}`}
+              onClick={event => openSection(event, l.id)}
               style={{ padding:'10px 14px', borderRadius:10, background:'var(--glass)', fontWeight:600, textDecoration:'none', color: activeSection === l.id ? 'var(--hot)' : 'var(--text)' }}
             >
               {l.label}
             </a>
           ))}
+          <a href={projectsPath} onClick={() => audioManager.playTransition()} aria-current={isProjects ? 'page' : undefined} style={{ padding:'10px 14px', borderRadius:10, background:'var(--glass)', fontWeight:600, textDecoration:'none', color:isProjects ? 'var(--hot)' : 'var(--text)' }}>All Projects</a>
+          <button type="button" className="cinematic-audio-menu" aria-pressed={cinematicAudio}
+            onClick={onToggleCinematicAudio}>
+            <Clapperboard size={16} aria-hidden="true" /> Cinematic Audio
+          </button>
         </div>
       )}
 

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import neonBoulevard from '../../assets/neon-boulevard.webp';
 import { audioManager } from '../../utils/audio';
 
-export default function HeroSection({ onExploreMissions, onOpenPhone, isTurbo }) {
+export default function HeroSection({ onOpenPhone, isTurbo }) {
   const [puneTime, setPuneTime] = useState('--:--');
   const [puneIcon, setPuneIcon] = useState('☾');
 
@@ -19,10 +19,10 @@ export default function HeroSection({ onExploreMissions, onOpenPhone, isTurbo })
   }, []);
 
   const stats = [
-    { label: 'Primary Stack',   value: 'Java 25 + Kafka' },
-    { label: 'Mobile',          value: 'Android & iOS' },
-    { label: 'DevOps',          value: 'Docker & CI/CD' },
-    { label: 'Edge AI',         value: 'Jetson & CUDA' },
+    { label: 'Backend', value: 'Java & Node.js' },
+    { label: 'APIs', value: 'REST & JWT' },
+    { label: 'DevOps', value: 'Docker & CI/CD' },
+    { label: 'Testing', value: 'Selenium & TestNG' },
   ];
 
   return (
@@ -65,20 +65,21 @@ export default function HeroSection({ onExploreMissions, onOpenPhone, isTurbo })
 
             {/* Lede */}
             <p className="hero-description">
-              I build backend systems, native mobile apps, and hardware-accelerated edge AI projects.
+              I’m a B.Tech IT student in Pune building backend APIs, containerized services, and automated test pipelines.
             </p>
 
           </div>
 
           {/* CTAs */}
           <div className="hero-actions">
-            <button
+            <a
               className="btn btn-hot"
-              onClick={() => { audioManager.playClick(); onExploreMissions(); }}
+              href={`${import.meta.env.BASE_URL}projects/`}
+              onClick={() => audioManager.playTransition()}
             >
               <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
               Explore Projects
-            </button>
+            </a>
             <button
               className="btn btn-glass"
               onClick={() => { audioManager.playClick(); onOpenPhone(); }}

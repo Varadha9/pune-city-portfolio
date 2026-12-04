@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import neonBoulevard from '../assets/neon-boulevard.webp';
+import { audioManager } from '../utils/audio';
 
 const TIPS = [
   'Tip: Type TURBO anywhere to speed up the hero camera motion.',
@@ -16,8 +17,9 @@ export default function LoadingScreen({ onComplete }) {
   const [tip] = useState(() => TIPS[Math.floor(Math.random() * TIPS.length)]);
 
   // Start loading when user presses
-  const startLoading = () => {
+  const startLoading = useCallback(() => {
     if (phase !== 'title') return;
+    audioManager.playTransition();
     setPhase('loading');
     let p = 0;
     const iv = setInterval(() => {
@@ -31,7 +33,7 @@ export default function LoadingScreen({ onComplete }) {
         }, 250);
       }
     }, 120);
-  };
+  }, [onComplete, phase]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -41,7 +43,7 @@ export default function LoadingScreen({ onComplete }) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [phase]);
+  }, [startLoading]);
 
   return (
     <div className={`boot-overlay${leaving ? ' boot-leaving' : ''}`}>
@@ -57,7 +59,7 @@ export default function LoadingScreen({ onComplete }) {
 
           {/* Center content */}
           <div style={{ position:'relative', zIndex:3, display:'flex', flexDirection:'column', alignItems:'center', textAlign:'center', padding:'0 20px' }}>
-            <span className="boot-kicker">Backend Engineer · Mobile Architect · Edge AI</span>
+            <span className="boot-kicker">Backend Engineering · DevOps · Test Automation</span>
             <p style={{ margin:'10px 0 0', display:'flex', flexDirection:'column', alignItems:'center' }}>
               <span className="boot-subtitle">Varad Mandhare</span>
             </p>
