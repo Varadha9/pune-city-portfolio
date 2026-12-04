@@ -4,7 +4,7 @@ import WantedLevel from './WantedLevel';
 import RadioPlayer from './RadioPlayer';
 import { audioManager } from '../../utils/audio';
 
-export default function TopNav({ onOpenPhone, onOpenConsole, onShare, wantedRequest, cash }) {
+export default function TopNav({ onOpenPhone, onOpenConsole, onShare, wantedRequest }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
@@ -74,23 +74,6 @@ export default function TopNav({ onOpenPhone, onOpenConsole, onShare, wantedRequ
 
         {/* HUD right */}
         <div className="topbar-controls" style={{ display:'flex', alignItems:'center', gap:10, marginLeft:12 }}>
-          {/* Cash */}
-          <span
-            className="header-cash"
-            style={{
-              fontFamily:'var(--f-display)',
-              fontSize:'1.2rem',
-              letterSpacing:'.04em',
-              color:'#7dff9a',
-              textShadow:'0 0 1px #000, 0 2px 0 #0a3b1a, 0 0 14px rgba(125,255,154,.35)',
-              fontVariantNumeric:'tabular-nums',
-              minWidth:'4ch',
-              textAlign:'right',
-            }}
-          >
-            ${(cash || 0).toLocaleString()}
-          </span>
-
           {/* Wanted stars */}
           <WantedLevel request={wantedRequest} />
 

@@ -6,7 +6,6 @@ const TIPS = [
   'Tip: Click the wanted stars to trigger a 5-star police chase.',
   'Tip: Open the burner phone to compose an email.',
   'Tip: Type VARAD anywhere for a developer easter egg.',
-  'Tip: Every click earns you cash. Watch the HUD.',
   'Tip: The weapon wheel holds Varad\'s full technical arsenal.',
 ];
 
@@ -36,7 +35,8 @@ export default function LoadingScreen({ onComplete }) {
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Tab' || e.key === 'Shift') return;
+      if (e.key === 'Tab' || e.key === 'Shift' || e.ctrlKey || e.metaKey || e.altKey) return;
+      e.preventDefault();
       startLoading();
     };
     window.addEventListener('keydown', onKey);
@@ -60,7 +60,6 @@ export default function LoadingScreen({ onComplete }) {
             <span className="boot-kicker">Backend Engineer · Mobile Architect · Edge AI</span>
             <p style={{ margin:'10px 0 0', display:'flex', flexDirection:'column', alignItems:'center' }}>
               <span className="boot-subtitle">Varad Mandhare</span>
-              <span className="boot-vi">VI</span>
             </p>
             <button className="press-btn" onClick={startLoading} type="button">
               <span>Press any key to start</span>

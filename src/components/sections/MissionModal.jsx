@@ -37,10 +37,11 @@ export default function MissionModal({ mission, onClose }) {
         </div>
       </div>
     <div
+      className="mission-backdrop"
       style={{ position:'fixed', inset:0, zIndex:50, display:'flex', alignItems:'center', justifyContent:'center', padding:'16px', background:'rgba(0,0,0,.85)', backdropFilter:'blur(12px)' }}
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div style={{ position:'relative', width:'100%', maxWidth:720, maxHeight:'90vh', overflowY:'auto', borderRadius:20, background:'var(--ink-2)', border:'1px solid var(--edge)', padding:'clamp(20px,4vw,36px)', boxShadow:'0 40px 80px -20px rgba(255,79,154,.3)' }}>
+      <div className="mission-panel" style={{ position:'relative', width:'100%', maxWidth:720, maxHeight:'90vh', overflowY:'auto', borderRadius:20, background:'var(--ink-2)', border:'1px solid var(--edge)', padding:'clamp(20px,4vw,36px)', boxShadow:'0 40px 80px -20px rgba(255,79,154,.3)' }}>
         {/* Close */}
         <button
           aria-label="Close mission"

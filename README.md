@@ -1,38 +1,32 @@
-# 🌴 Pune City 3D Portfolio — Varad Mandhare
+# 🌴 Pune City Portfolio — Varad Mandhare
 
-An ultra-detailed, high-octane 3D portfolio website inspired by Rockstar Games' **Grand Theft Auto VI**. Built for **Varad Mandhare** with real-time Three.js WebGL graphics, live Pune FM player, interactive weapon wheel for tech skills, and classified heist mission dossiers.
+A cinematic developer portfolio inspired by the presentation of Rockstar Games’ **Grand Theft Auto VI**. Explore Varad Mandhare’s backend, mobile, and edge AI projects through a scroll-driven Pune City opening, interactive mission dossiers, and an FM player.
 
 ---
 
 ## 🚀 Quick Start
 
+Requires Node.js 20.19+ on the Node 20 line or Node.js 22.12+.
+
 ```bash
-# Navigate to project
-cd /home/varad/projects/portfolio
-
-# Start development server
+git clone https://github.com/Varadha9/pune-city-portfolio.git
+cd pune-city-portfolio
+npm ci
 npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
 ```
 
-Access locally at `http://localhost:5173/`.
+Open `http://localhost:5173/`. Run `npm run build` to generate the static site in `dist/` and `npm run preview` to preview that build locally. Run `npm run lint` to check the source.
 
 ---
 
 ## 🎮 Key Features & GTA VI Mechanics
 
-### 1. 🏎️ Real 3D WebGL Canvas (`Three.js`)
-- **Exotic Sports Car**: Procedural 3D supercar with pearlescent automotive paint, spinning wheels, cyan LED headlight beams with volumetric illumination, glowing taillights, and neon underglow onto reflective asphalt.
-- **Endless Ocean Highway**: Procedural road with animated glowing lane markers and retro horizon sun.
-- **3D Palm Trees**: Modeled tropical palm trees flanking the highway with real-time procedural wind sway.
-- **Floating 3D Roman Numeral "VI"**: Chrome/rose-gold 3D badge reacting to mouse movement with specular reflections.
-- **Interactive Parallax**: Mouse tracking creates subtle camera tilt and orbit angles.
-- **TURBO Boost**: Type `TURBO` or enter it in the console to toggle double-speed hero camera motion.
+### 1. 🎬 Cinematic opening
+
+- Press any key or tap the start button to enter at the top of the hero. **Explore Projects** jumps directly to Mission Dossiers.
+- In supported browsers, scrolling holds the illustrated Pune City scene in place while the artwork and title move independently. Section titles and cards reveal as they enter the viewport.
+- Reduced-motion preferences disable the scroll-driven effects. The hero shows availability and Pune local time.
+- Type `TURBO` or `SPEED` to double the hero artwork’s zoom animation speed.
 
 ### 2. ⭐ 5-Star Wanted Level
 - Interactive wanted stars in the top header.
@@ -57,7 +51,7 @@ Access locally at `http://localhost:5173/`.
 - **Stockify**: Offline-first mobile retail inventory & barcode scanner app (Android, Room DB, ZXing).
 - **Enterprise Multi-Tenant SaaS**: Cloud-scale isolated multi-tenant architecture.
 - **Selenium CI/CD QA Pipeline**: Automated regression and continuous delivery testing suite.
-- Click any mission to launch the operational debrief modal with "MISSION PASSED" fanfare!
+- Select a project to open its animated debrief and hear the mission fanfare.
 
 ### 6. 📱 iFruit / Burner Phone Contact Terminal
 - Realistic smartphone modal with dynamic notch, 5G status, battery, and quick-launch apps.
@@ -68,8 +62,8 @@ Access locally at `http://localhost:5173/`.
 - Press the terminal icon or type cheat codes anywhere on your keyboard:
   - `TURBO` or `SPEED`: Toggle double-speed hero camera motion.
   - `STARS` or `POLICE`: Deploy 5-star wanted level with sirens.
-  - `CONFETTI` or `BIGBANG`: Trigger celebratory particle confetti.
-  - `GODMODE`: Unlock 100% health and uptime status.
+  - `CONFETTI`, `BIGBANG`, or `PARTY`: Trigger celebratory particle confetti.
+  - `GODMODE`: Show the maximum uptime message.
   - `VARAD`: Developer signature easter egg.
 
 ---
@@ -77,9 +71,8 @@ Access locally at `http://localhost:5173/`.
 ## 🛠️ Tech Stack
 
 - **Framework**: React 19 + Vite 8
-- **3D Graphics**: Three.js (WebGL, PBR materials, shadows, fog, procedural meshes)
-- **Styling**: Tailwind CSS 3.4 (custom neon palette & scanline filters)
-- **Audio**: Web Audio API (procedural oscillators, noise buffers, and bandpass filters)
+- **Styling and motion**: Tailwind CSS 3.4 and CSS scroll-driven animations
+- **Audio**: HLS.js for live streaming and the Web Audio API for sound effects
 - **Icons**: Lucide Icons + custom SVG brand icons
 - **Effects**: canvas-confetti, custom CRT scanlines, CRT vignette
 

@@ -35,7 +35,7 @@ export default function CharacterBio() {
           {/* Portrait card with tilt */}
           <div
             ref={cardRef}
-            className="tilt"
+            className="tilt reveal"
             onPointerMove={onTiltMove}
             onPointerLeave={onTiltLeave}
             style={{
@@ -81,7 +81,7 @@ export default function CharacterBio() {
           </div>
 
           {/* Right: bio + stats */}
-          <div>
+          <div className="reveal">
             <div style={{ padding:'28px', borderRadius:20, background:'var(--ink-2)', border:'1px solid var(--edge)' }}>
               {/* Dossier header */}
               <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', paddingBottom:16, marginBottom:20, borderBottom:'1px solid var(--edge)' }}>

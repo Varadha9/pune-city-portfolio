@@ -4,22 +4,13 @@ import { audioManager } from '../../utils/audio';
 
 const CATS = ['ALL', ...new Set(PROJECTS_DATA.map(project => project.category))];
 
-export default function MissionsGrid({ onSelectMission, onCashEarned }) {
+export default function MissionsGrid({ onSelectMission }) {
   const [filter, setFilter] = useState('ALL');
 
   const filtered = filter === 'ALL' ? PROJECTS_DATA : PROJECTS_DATA.filter(p => p.category === filter);
 
-  const handleLaunch = (e, p) => {
+  const handleLaunch = p => {
     audioManager.playClick();
-    // cash pop
-    const pop = document.createElement('div');
-    pop.className = 'cash-pop';
-    pop.textContent = '+$' + Number(p.reward.replace(/[^0-9]/g,'')).toLocaleString();
-    pop.style.left = e.clientX + 'px';
-    pop.style.top  = (e.clientY - 20) + 'px';
-    document.body.appendChild(pop);
-    setTimeout(() => pop.remove(), 1000);
-    onCashEarned?.(500);
     onSelectMission(p);
   };
 
@@ -110,7 +101,7 @@ export default function MissionsGrid({ onSelectMission, onCashEarned }) {
                 </div>
                 <button
                   className="btn btn-hot btn-sm"
-                  onClick={e => handleLaunch(e, p)}
+                  onClick={() => handleLaunch(p)}
                 >
                   Launch →
                 </button>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useCallback } from 'react';
 import LoadingScreen from './components/LoadingScreen';
 import TopNav from './components/hud/TopNav';
 import HeroSection from './components/sections/HeroSection';
@@ -21,35 +21,16 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
   const [wantedRequest, setWantedRequest] = useState(0);
   const [notice, setNotice] = useState('');
-  const [cash, setCash]                 = useState(0);
 
   const toggleTurbo = useCallback(() => setIsTurbo(enabled => !enabled), []);
   const requestWanted = useCallback(() => setWantedRequest(request => request + 1), []);
-
-  // Cash helper
-  const addCash = (n, x, y) => {
-    setCash(c => c + n);
-    if (x != null) {
-      const pop = document.createElement('div');
-      pop.className = 'cash-pop';
-      pop.textContent = '+$' + n.toLocaleString();
-      pop.style.left = x + 'px';
-      pop.style.top  = (y - 20) + 'px';
-      document.body.appendChild(pop);
-      setTimeout(() => pop.remove(), 1000);
-    }
+  const enterPortfolio = () => {
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    setIsLoaded(true);
   };
 
-  // Global click → earn $10
-  useEffect(() => {
-    if (!isLoaded) return;
-    const onClick = (e) => {
-      const t = e.target.closest('button, a, .btn');
-      if (!t) return;
-      addCash(10, e.clientX, e.clientY);
-    };
-    window.addEventListener('click', onClick);
-    return () => window.removeEventListener('click', onClick);
+  useLayoutEffect(() => {
+    if (isLoaded) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [isLoaded]);
 
   // Scroll section tracking
@@ -66,13 +47,6 @@ export default function App() {
         }
       }
     };
-    if (location.hash) {
-      try {
-        document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
-      } catch {
-        // Ignore malformed fragments.
-      }
-    }
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -80,7 +54,8 @@ export default function App() {
 
   // Reveal animation observer
   useEffect(() => {
-    if (!isLoaded || !('IntersectionObserver' in window)) return;
+    if (!isLoaded || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (CSS.supports('animation-timeline', 'view()') && CSS.supports('animation-range', 'entry 0% entry 80%')) return;
     const rv = new IntersectionObserver((entries) => {
       entries.forEach(en => {
         if (en.isIntersecting) { en.target.classList.remove('pre'); rv.unobserve(en.target); }
@@ -122,7 +97,7 @@ export default function App() {
     await copySiteLink();
   };
 
-  if (!isLoaded) return <LoadingScreen onComplete={() => setIsLoaded(true)} />;
+  if (!isLoaded) return <LoadingScreen onComplete={enterPortfolio} />;
 
   return (
     <div style={{ minHeight:'100vh', background:'var(--ink)', color:'var(--text)' }}>
@@ -133,19 +108,15 @@ export default function App() {
         onShare={shareSite}
         onOpenPhone={() => setIsPhoneOpen(true)}
         onOpenConsole={() => setIsConsoleOpen(true)}
-        cash={cash}
       />
 
       <HeroSection
         isTurbo={isTurbo}
-        onExploreMissions={() => document.getElementById('missions')?.scrollIntoView({ behavior:'smooth' })}
+        onExploreMissions={() => document.getElementById('missions')?.scrollIntoView()}
         onOpenPhone={() => setIsPhoneOpen(true)}
       />
 
-      <MissionsGrid
-        onSelectMission={setSelectedMission}
-        onCashEarned={(n) => setCash(c => c + n)}
-      />
+      <MissionsGrid onSelectMission={setSelectedMission} />
 
       <WeaponWheel />
       <CharacterBio />
@@ -174,7 +145,7 @@ export default function App() {
           </div>
 
           {/* Creator */}
-          <div className="creator-card" style={{ display:'grid', gridTemplateColumns:'auto minmax(0,1fr)', gap:'clamp(20px,4vw,48px)', alignItems:'center', padding:'clamp(24px,4vw,48px)', borderRadius:24, border:'1px solid var(--edge)', background:'radial-gradient(80% 120% at 0% 0%,rgba(255,79,154,.16),transparent 60%),radial-gradient(80% 120% at 100% 100%,rgba(46,230,214,.1),transparent 60%),var(--ink-2)', marginBottom:28 }}>
+          <div className="creator-card reveal" style={{ display:'grid', gridTemplateColumns:'auto minmax(0,1fr)', gap:'clamp(20px,4vw,48px)', alignItems:'center', padding:'clamp(24px,4vw,48px)', borderRadius:24, border:'1px solid var(--edge)', background:'radial-gradient(80% 120% at 0% 0%,rgba(255,79,154,.16),transparent 60%),radial-gradient(80% 120% at 100% 100%,rgba(46,230,214,.1),transparent 60%),var(--ink-2)', marginBottom:28 }}>
             <div style={{ width:'clamp(80px,14vw,140px)', aspectRatio:1, borderRadius:'50%', display:'grid', placeItems:'center', fontFamily:'var(--f-display)', fontSize:'clamp(2rem,5vw,3.5rem)', color:'#fff', background:'linear-gradient(135deg,var(--hot),var(--mango))', boxShadow:'0 20px 60px -15px rgba(255,79,154,.7)' }}>VM</div>
             <div>
               <span style={{ fontFamily:'var(--f-mono)', fontSize:'.7rem', letterSpacing:'.16em', textTransform:'uppercase', color:'var(--hot)' }}>Behind the portfolio</span>

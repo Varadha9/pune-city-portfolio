@@ -13,7 +13,7 @@ export default function WeaponWheel() {
   const select = (i) => { if (i !== idx) { audioManager.playClick(); setIdx(i); } };
 
   return (
-    <section className="sec" id="weapons" style={{ background:'var(--ink-2)' }}>
+    <section className="sec" id="weapons">
       <div style={{ maxWidth:1180, margin:'0 auto', padding:'0 20px' }}>
         <div className="sec-head reveal">
           <span className="kicker" style={{ color:'var(--sea)' }}>Ammu-Nation System Arsenal</span>
@@ -23,7 +23,7 @@ export default function WeaponWheel() {
 
         <div className="weapon-layout" style={{ display:'grid', gridTemplateColumns:'minmax(0,1fr) minmax(0,1.4fr)', gap:40, alignItems:'center' }}>
           {/* Radial wheel */}
-          <div style={{ display:'flex', flexDirection:'column', alignItems:'center' }}>
+          <div className="reveal" style={{ display:'flex', flexDirection:'column', alignItems:'center' }}>
             <div className="weapon-disc" style={{ position:'relative', width:280, height:280, display:'flex', alignItems:'center', justifyContent:'center' }}>
               <div style={{ position:'absolute', inset:0, borderRadius:'50%', border:'2px dashed rgba(255,255,255,.08)', animation:'wSpin 60s linear infinite' }} />
               <div style={{ position:'absolute', inset:16, borderRadius:'50%', border:'1px solid rgba(46,230,214,.15)' }} />
@@ -61,7 +61,7 @@ export default function WeaponWheel() {
           </div>
 
           {/* Arsenal specs */}
-          <div style={{ borderRadius:20, background:'var(--ink)', border:'2px solid rgba(46,230,214,.25)', padding:'clamp(20px,3vw,32px)' }}>
+          <div className="reveal" style={{ borderRadius:20, background:'var(--ink)', border:'2px solid rgba(46,230,214,.25)', padding:'clamp(20px,3vw,32px)' }}>
             <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', paddingBottom:16, marginBottom:20, borderBottom:'1px solid var(--edge)' }}>
               <div>
                 <span style={{ fontFamily:'var(--f-mono)', fontSize:'.65rem', letterSpacing:'.14em', textTransform:'uppercase', color:'var(--mute)' }}>Caliber: {cat.caliber}</span>
