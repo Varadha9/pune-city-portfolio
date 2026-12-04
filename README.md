@@ -2,6 +2,8 @@
 
 A cinematic developer portfolio inspired by the presentation of Rockstar Games’ **Grand Theft Auto VI**. Explore Varad Mandhare’s backend, DevOps, test automation, and mobile projects through a scroll-driven Pune City opening, interactive mission dossiers, and an FM player.
 
+[Live portfolio](https://varadmandhareportfolio.vercel.app/) · [Project archive](https://varadmandhareportfolio.vercel.app/projects/) · [Résumé PDF](https://varadmandhareportfolio.vercel.app/varad-mandhare-resume.pdf)
+
 ---
 
 ## 🚀 Quick Start
@@ -17,9 +19,11 @@ npm run dev
 
 Open `http://localhost:5173/` for the portfolio or `http://localhost:5173/projects/` for the project archive. Run `npm run build` to generate both pages in `dist/` and `npm run preview` to preview that build locally. Run `npm run lint` to check the source.
 
-Serve the full `dist/` directory over HTTP when deploying, including its `assets/` and `projects/` directories.
+## Deployment
 
-Set `PORTFOLIO_SITE_URL` to the deployed HTTP(S) origin in the production build environment. Vite uses it to generate absolute social preview and canonical URLs, the sitemap, and the sitemap reference in `robots.txt`.
+The Vercel project `varadmandhareportfolio` tracks this repository. Pushes to `main` trigger production deployments, and pushes to other branches create previews.
+
+[Vercel configuration](vercel.json) uses the Vite preset, runs `npm run build`, and publishes `dist/`. The production environment uses `PORTFOLIO_SITE_URL=https://varadmandhareportfolio.vercel.app` to generate the sitemap, canonical URLs, and social preview URLs.
 
 
 ---
@@ -62,11 +66,12 @@ Set `PORTFOLIO_SITE_URL` to the deployed HTTP(S) origin in the production build 
 - **RideX**: High-throughput distributed microservices cab booking platform (Java 25, Spring Boot 3.5, Kafka, Redis GEO).
 - **CyberScope AI**: Real-time WiFi network security monitor & penetration suite (Kali Linux, WebSockets, 20+ Security Tools).
 - **VisionEO**: Multimodal edge AI for ISRO satellite earth observation (INNOVENT-27 Hackathon Winner, PyTorch, Jetson).
-- **Enterprise Multi-Tenant SaaS**: Cloud-scale isolated multi-tenant architecture.
+- **Enterprise Multi-Tenant SaaS (HEIST-04)** isolates tenants in separate PostgreSQL schemas.
+- **CampusTrack**, **AR GemHunter**, and **BrewBox** cover attendance planning, mobile augmented reality, and specialty coffee and tea shopping.
 - Select a project to open its animated debrief and hear the mission fanfare.
 
 ### 6. 📱 iFruit / Burner Phone Contact Terminal
-- Realistic smartphone modal with dynamic notch, 5G status, battery, and quick-launch apps.
+- Smartphone modal with a live Pune clock shared with the hero and quick-launch contact links.
 - Direct contact links for GitHub, LinkedIn, and email, plus a downloadable résumé.
 - Contact form that opens a prefilled draft in the visitor’s email app.
 
